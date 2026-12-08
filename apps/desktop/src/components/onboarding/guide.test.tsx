@@ -1,3 +1,4 @@
+import { brandText } from '@hermes/shared/brand'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
@@ -144,7 +145,7 @@ it('shows old-runtime upgrade instructions and retries setup without creating a 
   await decideOnboarding(transport.request as never, true)
   render(<DesktopOnboardingOverlay enabled profile="default" requestGateway={transport.request as never} />)
 
-  expect(screen.getByRole('alert').textContent).toBe(enFirstRun.guide.upgradeRequired)
+  expect(screen.getByRole('alert').textContent).toBe(brandText(enFirstRun.guide.upgradeRequired))
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(transport.request.mock.calls.some(([method]) => /session\.create|prompt\./.test(method))).toBe(false)
 
@@ -152,7 +153,7 @@ it('shows old-runtime upgrade instructions and retries setup without creating a 
   fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
   expect(await screen.findByRole('dialog')).toBeTruthy()
   expect(screen.getByText(enFirstRun.guide.appearance)).toBeTruthy()
-  expect(screen.queryByText(enFirstRun.guide.upgradeRequired)).toBeNull()
+  expect(screen.queryByText(brandText(enFirstRun.guide.upgradeRequired))).toBeNull()
   const stateParams = transport.request.mock.calls
     .filter(([method]) => method === 'onboarding.state')
     .map(([, params]) => params)
@@ -172,7 +173,7 @@ it('puts the setup offer away on Close, and brings it back when setup fails agai
   expect(screen.queryByRole('dialog')).toBeNull()
 
   await act(() => decideOnboarding(transport.request as never, true))
-  expect(screen.getByRole('alert').textContent).toBe(enFirstRun.guide.upgradeRequired)
+  expect(screen.getByRole('alert').textContent).toBe(brandText(enFirstRun.guide.upgradeRequired))
 })
 
 it('keeps the classic manual local-model handoff free of the redesigned guide', async () => {
@@ -195,7 +196,7 @@ it('does not show late recovery after switching back to classic', async () => {
     reply.reject(new Error('sessionless: extra_forbidden'))
     await boot
   })
-  expect(screen.queryByText(enFirstRun.guide.upgradeRequired)).toBeNull()
+  expect(screen.queryByText(brandText(enFirstRun.guide.upgradeRequired))).toBeNull()
 })
 
 it.each([false, true])(

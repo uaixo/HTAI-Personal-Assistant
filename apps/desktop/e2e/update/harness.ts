@@ -17,6 +17,7 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
+import { AGENT_NAME } from '@hermes/shared/brand'
 import { _electron, type ElectronApplication, expect, type Page } from '@playwright/test'
 
 import { type CoreSandbox, type ProcInfo, providerConfigYaml, sandboxProcesses } from '../core/harness'
@@ -154,7 +155,7 @@ export function releaseDir(facts: InstallFacts): string {
 /** The packaged executable `hermes desktop` built into the install (electron-builder names it after productName). */
 export function packagedExe(facts: InstallFacts): string {
   const dir = releaseDir(facts)
-  const name = fs.readdirSync(dir).find(entry => /^hermes$/i.test(entry))
+  const name = fs.readdirSync(dir).find(entry => entry.toLowerCase() === AGENT_NAME.toLowerCase())
 
   if (!name) {
     throw new Error(`no packaged NousAI executable in ${dir}: ${fs.readdirSync(dir).join(', ')}`)
