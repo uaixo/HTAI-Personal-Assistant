@@ -123,7 +123,7 @@ def test_hermes_handle_reaches_the_profile_the_peer_serves(
     assert {hit.split("/")[2] for hit in _ProfilePeer.hits if not hit.endswith("/health")} == {expected}
 
 
-@pytest.mark.parametrize("target", ["box/NousAI", "box/HERMES"])
+@pytest.mark.parametrize("target", ["box/Hermes", "box/HERMES"])  # rebrand: keep -- profile ids
 def test_mixed_case_hermes_target_reaches_the_peers_real_hermes_profile(monkeypatch, capsys, target):
     """Profile ids are lowercase, so ``box/Hermes`` is ``box/hermes``. A peer comparing prefixes
     exactly (every peer before the case fix) answers ``/p/Hermes`` with its unknown-profile 404,
