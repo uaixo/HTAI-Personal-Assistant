@@ -139,12 +139,17 @@ jobs:
         if: matrix.shard == 2
         run: just test-whatsapp-bridge
 
+      # A pull request compares with .github/scripts/ratchet-base.sh's answer: HEAD^1, or for an
+      # upstream sync the merge-base with upstream, so the ratchet judges only the fork's changes.
       - name: Fetch push base commit for diff-scoped lint checks
         id: lint-base
         env:
           BASE_SHA: ${{ inputs.base_sha }}
+          IS_PULL_REQUEST: ${{ github.event_name == 'pull_request' }}
         run: |
-          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+          if [[ "$IS_PULL_REQUEST" == true ]]; then
+            echo "base=$(bash .github/scripts/ratchet-base.sh)" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             if git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BASE_SHA"; then
               echo "base=${BASE_SHA}" >> "$GITHUB_OUTPUT"
             else
