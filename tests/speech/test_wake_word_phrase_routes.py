@@ -86,7 +86,7 @@ def test_a_var_phrase_is_routed_expanded_and_once(armed_by, monkeypatch):
 
 def test_a_phrase_differing_only_in_case_or_spacing_is_one_route(armed_by):
     # The sherpa engine uppercases every phrase: "Hey Hermes" and "hey hermes" are one keyword.
-    _enable_wake("default", phrase='"Hey  NousAI"')
+    _enable_wake("default", phrase='"Hey  Hermes"')  # rebrand: keep -- the configured wake phrase, not text a person reads
     _enable_wake("work", phrase='"HEY WORK"')
     armed_by("work")
 
