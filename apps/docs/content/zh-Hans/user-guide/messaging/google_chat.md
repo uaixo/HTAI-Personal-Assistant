@@ -117,7 +117,7 @@ Google Chat 是 Google Workspace 的一部分。你可以在个人 Workspace（�
 
 ---
 
-## 第九步：配置 NousAI
+## 第九步：配置 NousAI [#第九步配置-hermes]
 
 在 `~/.hermes/.env` 中添加 Google Chat 配置段：
 

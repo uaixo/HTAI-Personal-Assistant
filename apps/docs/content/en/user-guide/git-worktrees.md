@@ -16,7 +16,7 @@ Git **worktrees** are the safest way to give each agent its own checkout without
 
 This page shows how to combine worktrees with NousAI so each session has a clean, isolated working directory.
 
-## Why Use Worktrees with NousAI?
+## Why Use Worktrees with NousAI? [#why-use-worktrees-with-hermes]
 
 NousAI treats the **current working directory** as the project root:
 

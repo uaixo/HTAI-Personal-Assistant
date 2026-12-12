@@ -200,7 +200,7 @@ After getting the number:
 
 ---
 
-## Step 3: Configure NousAI
+## Step 3: Configure NousAI [#step-3-configure-hermes]
 
 Add the following to your `~/.hermes/.env` file:
 

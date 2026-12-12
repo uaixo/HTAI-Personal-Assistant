@@ -165,7 +165,7 @@ TTS settings are read from **two** OpenClaw config locations with this priority:
 | Gateway auth token | `gateway.auth.token` | `.env` → `HERMES_GATEWAY_TOKEN` | Requires `--migrate-secrets` |
 | Working directory | `agents.defaults.workspace` | `config.yaml` → `terminal.cwd` | Legacy migrations may still emit `MESSAGING_CWD` as a compatibility fallback |
 
-### Archived (no direct NousAI equivalent)
+### Archived (no direct NousAI equivalent) [#archived-no-direct-hermes-equivalent]
 
 These are saved to `~/.hermes/migration/openclaw/<timestamp>/archive/` for manual review:
 

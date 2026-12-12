@@ -14,7 +14,7 @@ ntfy makes a great lightweight push channel for NousAI: subscribe to a topic fro
 
 That's it. No SDK, no daemon, no Node.js. The adapter uses `httpx` which is already a NousAI dependency.
 
-## Configure NousAI
+## Configure NousAI [#configure-hermes]
 
 ### Via setup wizard
 

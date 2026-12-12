@@ -34,7 +34,7 @@ Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> NousAI
 
 The spawned NousAI uses the same config, credentials, memory, and skills as `hermes` on that host. Key minting, channel discovery, owner-only telemetry (`BUZZ_ACP_RELAY_OBSERVER`), and headless-permission guidance: **[ACP Host Integration → Buzz channels (relay bridge)](../user-guide/features/acp.md#buzz-channels-relay-bridge)**
 
-## ③ Native gateway platform (recommended for full NousAI)
+## ③ Native gateway platform (recommended for full NousAI) [#-native-gateway-platform-recommended-for-full-hermes]
 
 The bundled `buzz` platform plugin makes Buzz a normal NousAI messaging platform — channels, DMs, mention gating, threaded replies, reactions, images, and cron delivery (`deliver=buzz`), with NousAI's own approvals, memory, and session management intact. Inbound arrives over a persistent NIP-42-authenticated Nostr WebSocket (dependency-free BIP-340 signing) with automatic fallback to CLI polling; outbound goes through the `buzz` CLI.
 

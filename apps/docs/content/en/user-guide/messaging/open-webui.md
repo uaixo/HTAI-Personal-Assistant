@@ -43,7 +43,7 @@ hermes config set API_SERVER_KEY your-secret-key
 hermes gateway stop && hermes gateway
 ```
 
-### 2. Start NousAI gateway
+### 2. Start NousAI gateway [#2-start-hermes-agent-gateway]
 
 ```bash
 hermes gateway
@@ -189,7 +189,7 @@ With streaming enabled (the default), you'll see brief inline indicators as tool
 
 ## Configuration Reference
 
-### NousAI (API server)
+### NousAI (API server) [#hermes-agent-api-server]
 
 | Variable | Default | Description |
 |----------|---------|-------------|

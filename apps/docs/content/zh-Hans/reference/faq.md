@@ -15,7 +15,7 @@ description: "NousAI 常见问题解答及常见问题解决方案"
 
 ## 常见问题
 
-### NousAI 支持哪些 LLM 提供商？
+### NousAI 支持哪些 LLM 提供商？ [#hermes-支持哪些-llm-提供商]
 
 NousAI 可与任何兼容 OpenAI 的 API 配合使用。支持的提供商包括：
 
@@ -39,7 +39,7 @@ NousAI 可与任何兼容 OpenAI 的 API 配合使用。支持的提供商包括
 curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
-### 我在 WSL2 中运行 NousAI，如何控制 Windows 上的普通 Chrome？
+### 我在 WSL2 中运行 NousAI，如何控制 Windows 上的普通 Chrome？ [#我在-wsl2-中运行-hermes如何控制-windows-上的普通-chrome]
 
 推荐使用 MCP bridge（桥接），而非 `/browser connect`。
 
@@ -727,7 +727,7 @@ skills:
 
 3. **使用 Discord 频道。** Discord 会话按频道键控，因此同一频道中的所有用户共享上下文。为共享对话使用专用频道。
 
-### 将 NousAI 迁移到另一台机器
+### 将 NousAI 迁移到另一台机器 [#将-hermes-迁移到另一台机器]
 
 **场景：** 您在一台机器上积累了技能、cron 作业和记忆，想将所有内容迁移到新的专用 Linux 机器。
 

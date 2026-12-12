@@ -16,7 +16,7 @@ Git **worktrees** 是为每个 agent 提供独立检出（checkout）而无需�
 
 本页介绍如何将 worktrees 与 NousAI 结合使用，使每个会话拥有干净、隔离的工作目录。
 
-## 为什么在 NousAI 中使用 Worktrees？
+## 为什么在 NousAI 中使用 Worktrees？ [#为什么在-hermes-中使用-worktrees]
 
 NousAI 将**当前工作目录**视为项目根目录：
 

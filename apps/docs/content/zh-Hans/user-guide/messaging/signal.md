@@ -78,7 +78,7 @@ curl http://127.0.0.1:8080/api/v1/check
 
 ---
 
-## 第三步：配置 NousAI
+## 第三步：配置 NousAI [#第三步配置-hermes]
 
 最简单的方式：
 

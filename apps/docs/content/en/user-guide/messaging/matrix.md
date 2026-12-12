@@ -16,7 +16,7 @@ NousAI works with any Matrix homeserver — Synapse, Conduit, Dendrite, or matri
 
 Before setup, here's the part most people want to know: how NousAI behaves once it's connected.
 
-## How NousAI Behaves
+## How NousAI Behaves [#how-hermes-behaves]
 
 | Context | Behavior |
 |---------|----------|
@@ -246,7 +246,7 @@ To find yours:
 Matrix User IDs always start with `@` and contain a `:` followed by the server name. For example: `@alice:matrix.org`, `@bob:your-server.com`.
 :::
 
-## Step 4: Configure NousAI
+## Step 4: Configure NousAI [#step-4-configure-hermes-agent]
 
 ### Option A: Interactive Setup (Recommended)
 

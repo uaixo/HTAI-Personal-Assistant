@@ -477,7 +477,7 @@ mcp_servers:
 
 You can pick any local name (`hermes mcp add my-codex --preset codex` is fine); the preset only provides the `command`/`args` defaults.
 
-## How NousAI registers MCP tools
+## How NousAI registers MCP tools [#how-hermes-registers-mcp-tools]
 
 NousAI prefixes MCP tools so they do not collide with built-in names:
 
@@ -1015,7 +1015,7 @@ rejected delivery.
 Not supported yet: the `poll` and `push` delivery modes, and subscriptions made from a secondary
 agent under `gateway.multiplex_profiles`.
 
-## Running NousAI as an MCP server
+## Running NousAI as an MCP server [#running-hermes-as-an-mcp-server]
 
 NousAI can also **be** an MCP server, so Claude Code, Claude Desktop, Cursor, Codex or any MCP client can list and read your messaging conversations, wait for new messages and send messages across every platform NousAI is connected to, and optionally call NousAI's own web, browser, vision, image generation, skills and TTS tools. This ships as the official **mcp-serve** plugin:
 

@@ -12,7 +12,7 @@ No external Mattermost library is required — the adapter uses `aiohttp`, which
 
 Before setup, here's the part most people want to know: how NousAI behaves once it's in your Mattermost instance.
 
-## How NousAI Behaves
+## How NousAI Behaves [#how-hermes-behaves]
 
 | Context | Behavior |
 |---------|----------|
@@ -126,7 +126,7 @@ Your User ID is **not** your username. The username is what appears after `@` (e
 To get a **Channel ID**: click the channel name → **View Info**. The Channel ID is shown in the info panel. You'll need this if you want to set a home channel manually.
 :::
 
-## Step 5: Configure NousAI
+## Step 5: Configure NousAI [#step-5-configure-hermes-agent]
 
 ### Option A: Interactive Setup (Recommended)
 

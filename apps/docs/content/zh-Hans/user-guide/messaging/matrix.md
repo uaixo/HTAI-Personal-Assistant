@@ -15,7 +15,7 @@ NousAI 兼容任何 Matrix homeserver——Synapse、Conduit、Dendrite 或 matr
 
 在开始设置之前，先了解大多数人最想知道的：NousAI 连接后的行为方式。
 
-## NousAI 的行为方式
+## NousAI 的行为方式 [#hermes-的行为方式]
 
 | 场景 | 行为 |
 |---------|----------|
@@ -170,7 +170,7 @@ NousAI 使用你的 Matrix 用户 ID 来控制谁可以与机器人交互。Matr
 Matrix 用户 ID 始终以 `@` 开头，并包含 `:` 后跟服务器名称。例如：`@alice:matrix.org`、`@bob:your-server.com`。
 :::
 
-## 第四步：配置 NousAI
+## 第四步：配置 NousAI [#第四步配置-hermes-agent]
 
 ### 方式 A：交互式设置（推荐）
 

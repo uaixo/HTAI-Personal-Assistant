@@ -12,7 +12,7 @@ NousAI integrates with Telegram as a full-featured conversational bot. Once conn
 
 The **Messaging → Telegram** page in the [dashboard](../features/web-dashboard.md) and the [desktop app](../desktop.md) has a **Create with QR** button. Scan the code (or open the link) in Telegram; NousAI creates the bot for you, detects your Telegram user ID, writes `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALLOWED_USERS` into your agent's `.env`, and restarts the gateway. If you prefer to create the bot yourself, follow the manual steps below.
 
-## NousAI Cloud with Team Gateway
+## NousAI Cloud with Team Gateway [#hermes-cloud-with-team-gateway]
 
 On a NousAI Cloud instance with Team Gateway on, Telegram (and Discord and Slack) reach your agent through a shared NousAI bot. A bot of your own does not run there: the gateway switches direct connections off at every start so the instance can sleep when idle. The Telegram card shows **Via Team Gateway** instead of **Create with QR**.
 
@@ -315,7 +315,7 @@ NousAI uses numeric Telegram user IDs to control access. Your user ID is **not**
 
 Save this number; you'll need it for the next step.
 
-## Step 5: Configure NousAI
+## Step 5: Configure NousAI [#step-5-configure-hermes]
 
 ### Option A: Interactive Setup (Recommended)
 
@@ -628,7 +628,7 @@ curl "http://127.0.0.1:8081/bot<YOUR_BOT_TOKEN>/getMe"
 # expected response: {"ok":true,"result":{"id":...,"is_bot":true,...}}
 ```
 
-### Step 4: Point NousAI at the local server
+### Step 4: Point NousAI at the local server [#step-4-point-hermes-at-the-local-server]
 
 Add the URLs under `platforms.telegram.extra` in `~/.hermes/config.yaml`:
 
@@ -735,7 +735,7 @@ A bot that reads every group message can answer exactly `[SILENT]` (or another [
 
 A message still gets the notice while the bot's own identity is unknown, or when it replies to a message whose author is unknown or that was posted as a chat (a linked channel's post, an anonymous admin). A voice note, video note or audio file without a caption also gets the notice, because its words are not in the message text. A forum topic's root message is not a reply to another member.
 
-### Multiple NousAI bots in one group
+### Multiple NousAI bots in one group [#multiple-hermes-bots-in-one-group]
 
 If you run several NousAI agents in the same Telegram group, create one Telegram bot token per agent and start one gateway per agent. Do not reuse the same bot token in multiple running gateways; Telegram will reject concurrent polling for the same token.
 
@@ -1108,7 +1108,7 @@ sqlite3 ~/.hermes/state.db \
      WHERE profile_name = 'default' AND chat_id = '<your_chat_id>';"
 ```
 
-### Downgrading NousAI
+### Downgrading NousAI [#downgrading-hermes]
 
 If you downgrade to a NousAI version that predates `/topic`, the feature simply stops working — the `telegram_dm_topic_mode` and `telegram_dm_topic_bindings` tables remain in `state.db` but are ignored by older code. DMs revert to the native per-thread isolation (each `message_thread_id` still gets its own session via `build_session_key`), so your existing Telegram topics keep working as parallel sessions. The root DM is no longer a lobby — messages there go into the agent like they used to. Re-upgrading reactivates multi-session mode exactly where it was.
 

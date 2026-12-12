@@ -87,7 +87,7 @@ az role assignment create \
   --scope <foundry-resource-id>
 ```
 
-### One-time setup (NousAI side)
+### One-time setup (NousAI side) [#one-time-setup-hermes-side]
 
 ```bash
 hermes model

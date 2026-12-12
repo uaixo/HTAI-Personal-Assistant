@@ -4,7 +4,7 @@ title: "将 NousAI 作为 Python 库使用"
 description: "将 AIAgent 嵌入你自己的 Python 脚本、Web 应用或自动化流水线——无需 CLI"
 ---
 
-# 将 NousAI 作为 Python 库使用
+# 将 NousAI 作为 Python 库使用 [#将-hermes-作为-python-库使用]
 
 NousAI 不仅仅是一个 CLI 工具。你可以直接导入 `AIAgent`，在自己的 Python 脚本、Web 应用或自动化流水线中以编程方式使用它。本指南将介绍具体方法。
 

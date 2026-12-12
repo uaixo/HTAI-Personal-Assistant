@@ -34,7 +34,7 @@ Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> NousAI
 
 被启动的 NousAI 使用该主机上相同的配置、凭据、记忆和技能。密钥铸造、频道发现、所有者遥测（`BUZZ_ACP_RELAY_OBSERVER`）和无头权限指南：**[ACP 宿主集成 → Buzz 频道（中继桥接）](../user-guide/features/acp.md)**
 
-## ③ 原生网关平台（完整 NousAI 推荐）
+## ③ 原生网关平台（完整 NousAI 推荐） [#-原生网关平台完整-hermes-推荐]
 
 内置的 `buzz` 平台插件让 Buzz 成为普通的 NousAI 消息平台——频道、私信、提及门控、话题回复、表情回应、图片和 cron 投递（`deliver=buzz`），同时保留 NousAI 自己的审批、记忆和会话管理。入站通过持久的 NIP-42 认证 Nostr WebSocket（无依赖 BIP-340 签名）到达，自动兜底到 CLI 轮询；出站通过 `buzz` CLI。
 

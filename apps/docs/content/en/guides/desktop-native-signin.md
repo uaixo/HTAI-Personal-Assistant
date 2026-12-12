@@ -99,7 +99,7 @@ sign-in click opens at most one window.
 - **Sign out**: clears both the stored native tokens and any legacy session
   cookie for that machine.
 
-## NousAI Cloud
+## NousAI Cloud [#hermes-cloud]
 
 NousAI Cloud machines live on **Settings → Machines → NousAI Cloud**. That page
 looks and works the same in the Desktop app and in the

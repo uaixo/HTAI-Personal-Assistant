@@ -17,7 +17,7 @@ On a Webapp that NousAI Cloud itself serves, the section is called **Backup** an
 
 **Back up** runs [`hermes backup`](../reference/cli-commands.md#hermes-backup) on the agent Settings is showing, then asks where to save the zip. The zip holds the whole NousAI home: every agent, memory, persona, skills, conversations, scheduled jobs, settings, and your keys and logins (`.env`, `auth.json`). Keep it private. To restore it, run `hermes import <zip>`.
 
-## Transfer to NousAI Cloud
+## Transfer to NousAI Cloud [#transfer-to-hermes-cloud]
 
 1. Sign in to Nous Portal if the section asks you to. It then lists your NousAI Cloud agents.
 2. Pick the agent to replace.

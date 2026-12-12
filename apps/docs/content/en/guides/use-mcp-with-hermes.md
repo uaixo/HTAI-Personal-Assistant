@@ -4,7 +4,7 @@ title: "Use MCP with NousAI"
 description: "A practical guide to connecting MCP servers to NousAI, filtering their tools, and using them safely in real workflows"
 ---
 
-# Use MCP with NousAI
+# Use MCP with NousAI [#use-mcp-with-hermes]
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
@@ -118,7 +118,7 @@ mcp_servers:
 
 This is usually the best default for sensitive systems.
 
-## WSL2: bridge NousAI in WSL to Windows Chrome
+## WSL2: bridge NousAI in WSL to Windows Chrome [#wsl2-bridge-hermes-in-wsl-to-windows-chrome]
 
 This is the practical setup when:
 

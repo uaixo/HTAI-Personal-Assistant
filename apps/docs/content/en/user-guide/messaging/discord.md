@@ -10,7 +10,7 @@ NousAI integrates with Discord as a bot, letting you chat with your AI assistant
 
 Before setup, here's the part most people want to know: how NousAI behaves once it's in your server.
 
-## How NousAI Behaves
+## How NousAI Behaves [#how-hermes-behaves]
 
 | Context | Behavior |
 |---------|----------|
@@ -258,7 +258,7 @@ Your User ID is a long number like `284102345871466496`.
 Developer Mode also lets you copy **Channel IDs** and **Server IDs** the same way — right-click the channel or server name and select Copy ID. You'll need a Channel ID if you want to set a home channel manually.
 :::
 
-## Step 8: Configure NousAI
+## Step 8: Configure NousAI [#step-8-configure-hermes-agent]
 
 ### Option A: Interactive Setup (Recommended)
 

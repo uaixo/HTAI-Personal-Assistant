@@ -113,7 +113,7 @@ This writes [ATOF events](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-p
 
 `enable_full_payloads = false` reduces repeated model history; it does **not** remove prompts, responses, tool arguments, or tool results. Treat the file as sensitive.
 
-### 2. Select the file and run NousAI
+### 2. Select the file and run NousAI [#2-select-the-file-and-run-hermes]
 
 On macOS or Linux:
 

@@ -75,7 +75,7 @@ NousAI logs a warning when verification is off for any other host.
 
 ---
 
-## Step 1: Configure NousAI
+## Step 1: Configure NousAI [#step-1-configure-hermes]
 
 The easiest way:
 

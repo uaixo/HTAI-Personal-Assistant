@@ -4,7 +4,7 @@ title: "在 NousAI 中使用语音模式"
 description: "在 CLI、Telegram、Discord 及 Discord 语音频道中设置和使用 NousAI 语音模式的实用指南"
 ---
 
-# 在 NousAI 中使用语音模式
+# 在 NousAI 中使用语音模式 [#在-hermes-中使用语音模式]
 
 本页的 Python 依赖命令使用 [PM 准备的源码环境](../reference/package-management.md#developer-workflow)。
 依赖变更后，请重新激活该 checkout 并重启 NousAI。
@@ -36,7 +36,7 @@ NousAI 中实际上有三种不同的语音体验。
 2. 再启用语音回复
 3. 最后如需完整体验，再切换到 Discord 语音频道
 
-## 第一步：确保普通 NousAI 先正常运行
+## 第一步：确保普通 NousAI 先正常运行 [#第一步确保普通-hermes-先正常运行]
 
 在接触语音模式之前，请确认：
 - NousAI 能正常启动

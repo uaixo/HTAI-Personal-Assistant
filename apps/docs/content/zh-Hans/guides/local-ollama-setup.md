@@ -4,7 +4,7 @@ title: "使用 Ollama 在本地运行 NousAI — 零 API 费用"
 description: "使用 Ollama 和 Gemma 4 等开放权重模型在本机完整运行 NousAI 的分步指南，无需云端 API 密钥或付费订阅"
 ---
 
-# 使用 Ollama 在本地运行 NousAI — 零 API 费用
+# 使用 Ollama 在本地运行 NousAI — 零 API 费用 [#使用-ollama-在本地运行-hermes--零-api-费用]
 
 ## 问题所在
 
@@ -91,7 +91,7 @@ curl http://localhost:11434/v1/chat/completions \
 
 你应该看到包含模型回复的 JSON 响应。
 
-## 第三步：配置 NousAI
+## 第三步：配置 NousAI [#第三步配置-hermes]
 
 运行 NousAI 设置向导：
 
@@ -114,7 +114,7 @@ model:
   base_url: "http://localhost:11434/v1"
 ```
 
-## 第四步：开始使用 NousAI
+## 第四步：开始使用 NousAI [#第四步开始使用-hermes]
 
 ```bash
 hermes

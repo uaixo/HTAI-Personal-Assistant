@@ -4,7 +4,7 @@ title: "Wake Word"
 description: "Hands-free 'Hey NousAI' wake word — start a voice session by speaking, the 'Hey Siri' way"
 ---
 
-# Wake Word ("Hey NousAI")
+# Wake Word ("Hey NousAI") [#wake-word-hey-hermes]
 
 The wake word turns NousAI into a hands-free assistant across the CLI, TUI, and
 desktop app: with one setting on, NousAI listens in the background for a spoken

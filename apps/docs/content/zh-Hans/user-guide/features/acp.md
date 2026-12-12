@@ -20,7 +20,7 @@ NousAI 可作为 ACP 服务器运行，让兼容 ACP 的编辑器通过 stdio �
 
 当你希望 NousAI 表现得像编辑器原生的编码 agent，而非独立 CLI 或消息机器人时，ACP 是合适的选择。
 
-## NousAI 在 ACP 模式下暴露的内容
+## NousAI 在 ACP 模式下暴露的内容 [#hermes-在-acp-模式下暴露的内容]
 
 NousAI 使用专为编辑器工作流设计的精选 `hermes-acp` 工具集运行，包括：
 

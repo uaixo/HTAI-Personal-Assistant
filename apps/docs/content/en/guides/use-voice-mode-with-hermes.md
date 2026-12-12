@@ -4,7 +4,7 @@ title: "Use Voice Mode with NousAI"
 description: "A practical guide to setting up and using NousAI voice mode across CLI, Telegram, Discord, and Discord voice channels"
 ---
 
-# Use Voice Mode with NousAI
+# Use Voice Mode with NousAI [#use-voice-mode-with-hermes]
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
@@ -41,7 +41,7 @@ A good path is:
 2. enable voice replies second
 3. move to Discord voice channels last if you want the full experience
 
-## Step 1: make sure normal NousAI works first
+## Step 1: make sure normal NousAI works first [#step-1-make-sure-normal-hermes-works-first]
 
 Before touching voice mode, verify that:
 - NousAI starts

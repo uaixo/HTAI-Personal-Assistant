@@ -212,7 +212,7 @@ branding:
 tool_prefix: "▏"
 ```
 
-## NousAI Mod — 可视化皮肤编辑器
+## NousAI Mod — 可视化皮肤编辑器 [#hermes-mod--可视化皮肤编辑器]
 
 [NousAI Mod](https://github.com/cocktailpeanut/hermes-mod) 是一个社区构建的 Web UI，用于可视化创建和管理皮肤。无需手写 YAML，提供带实时预览的点击式编辑器。
 

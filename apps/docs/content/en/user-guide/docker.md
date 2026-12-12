@@ -4,7 +4,7 @@ title: "NousAI Docker Setup"
 description: "Running NousAI in Docker and using Docker as a terminal backend"
 ---
 
-# NousAI Docker Setup
+# NousAI Docker Setup [#hermes-docker-setup]
 
 There are two distinct ways Docker intersects with NousAI:
 

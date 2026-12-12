@@ -239,7 +239,7 @@ customCSS: |
 
 The field is capped at 32 KiB and applies to GUI surfaces only — the CLI and TUI ignore it. Because it lives in your skin YAML under `~/.hermes/skins/`, it survives app updates (no more hacking `app.asar`).
 
-## NousAI Mod — Visual Skin Editor
+## NousAI Mod — Visual Skin Editor [#hermes-mod--visual-skin-editor]
 
 [NousAI Mod](https://github.com/cocktailpeanut/hermes-mod) is a community-built web UI for creating and managing skins visually. Instead of writing YAML by hand, you get a point-and-click editor with live preview.
 

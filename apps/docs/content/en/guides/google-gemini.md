@@ -4,7 +4,7 @@ title: "NousAI with Gemini"
 description: "Run Gemini models from Google in NousAI using your Google AI Ultra plan or a Gemini API key — setup, models, thinking levels, monthly allowance, remote SSH sign-in, and data terms"
 ---
 
-# NousAI with Gemini
+# NousAI with Gemini [#hermes-agent-with-gemini]
 
 NousAI lets you run **Gemini models from Google** in two ways:
 

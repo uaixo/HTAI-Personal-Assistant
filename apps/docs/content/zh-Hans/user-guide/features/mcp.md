@@ -154,7 +154,7 @@ mcp_servers:
 
 你可以使用任意本地名称（`hermes mcp add my-codex --preset codex` 完全可以）；预设只提供 `command`/`args` 默认值。
 
-## NousAI 注册 MCP 工具的方式
+## NousAI 注册 MCP 工具的方式 [#hermes-注册-mcp-工具的方式]
 
 NousAI 为 MCP 工具添加前缀，避免与内置名称冲突：
 
@@ -506,7 +506,7 @@ mcp_servers:
       enabled: false
 ```
 
-## 将 NousAI 作为 MCP 服务器运行
+## 将 NousAI 作为 MCP 服务器运行 [#将-hermes-作为-mcp-服务器运行]
 
 NousAI 也可以**作为** MCP 服务器运行，让 Claude Code、Claude Desktop、Cursor、Codex 或任何 MCP 客户端列出和读取你的消息会话、等待新消息、跨所有已连接平台发送消息，并可选地调用 NousAI 自己的网页、浏览器、视觉、图像生成、技能和 TTS 工具。该功能现由官方 **mcp-serve** 插件提供：
 

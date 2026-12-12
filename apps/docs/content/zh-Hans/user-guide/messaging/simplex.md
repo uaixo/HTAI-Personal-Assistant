@@ -27,7 +27,7 @@ simplex-chat -p 5225
 
 守护进程默认在 `ws://127.0.0.1:5225` 上监听 WebSocket 连接。
 
-## 配置 NousAI
+## 配置 NousAI [#配置-hermes]
 
 ### 通过设置向导
 

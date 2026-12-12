@@ -4,7 +4,7 @@ title: "Using NousAI as a Python Library"
 description: "Embed AIAgent in your own Python scripts, web apps, or automation pipelines — no CLI required"
 ---
 
-# Using NousAI as a Python Library
+# Using NousAI as a Python Library [#using-hermes-as-a-python-library]
 
 NousAI isn't just a CLI tool. You can import `AIAgent` directly and use it programmatically in your own Python scripts, web applications, or automation pipelines. This guide shows you how.
 

@@ -4,7 +4,7 @@ title: "Running NousAI on a Personal or Work Machine"
 description: "A security-posture walkthrough for running NousAI on the machine you live on — what the defaults protect, how to tighten further, and how to undo mistakes"
 ---
 
-# Running NousAI on a Personal or Work Machine
+# Running NousAI on a Personal or Work Machine [#running-hermes-on-a-personal-or-work-machine]
 
 You're about to run an agent on the machine you live on — a personal laptop or an employer-managed workstation. What's the safe posture?
 

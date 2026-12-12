@@ -51,7 +51,7 @@ NousAI 可以选择将 `openai/*` 和 `openai-codex/*` 的轮次交由 [Codex CL
 - 你尚未安装的插件——请先在 Codex 中安装。
 - ChatGPT 应用市场条目（`app/list`）——这些已通过你的账户认证在 Codex 内部启用。
 
-### 3. NousAI 工具回调（MCP server，注册在 `~/.codex/config.toml` 中）
+### 3. NousAI 工具回调（MCP server，注册在 `~/.codex/config.toml` 中） [#3-hermes-工具回调mcp-server注册在-codexconfigtoml-中]
 
 NousAI 将自身注册为 MCP server，以便 Codex 能够回调获取 Codex 自身未内置的工具。通过回调可用的工具：
 
@@ -341,7 +341,7 @@ NousAI 的 `mcp_servers` 配置会自动转换为 Codex 所需的 TOML 格式。
 - ChatGPT 应用市场条目（每账户的 `app/list` 结果——这些已通过你的账户认证在 Codex 内部启用）。
 - 插件 OAuth——你在 Codex 本身中对每个插件授权一次；NousAI 不接触凭据。
 
-## NousAI 工具回调（新 MCP server）
+## NousAI 工具回调（新 MCP server） [#hermes-工具回调新-mcp-server]
 
 Codex 的内置工具集涵盖 shell/文件操作/patch，但没有网络搜索、视觉、图像生成等功能。为了在 Codex 轮次中保持这些工具可用，NousAI 在 `~/.codex/config.toml` 中将自身注册为 MCP server：
 

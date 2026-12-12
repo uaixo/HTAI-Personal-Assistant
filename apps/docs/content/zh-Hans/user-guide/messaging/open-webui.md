@@ -43,7 +43,7 @@ hermes config set API_SERVER_KEY your-secret-key
 hermes gateway stop && hermes gateway
 ```
 
-### 2. 启动 NousAI gateway
+### 2. 启动 NousAI gateway [#2-启动-hermes-agent-gateway]
 
 ```bash
 hermes gateway
@@ -189,7 +189,7 @@ Open WebUI 目前即使在 Responses 模式下也在客户端管理对话历史�
 
 ## 配置参考
 
-### NousAI（API 服务器）
+### NousAI（API 服务器） [#hermes-agentapi-服务器]
 
 | 变量 | 默认值 | 描述 |
 |----------|---------|-------------|

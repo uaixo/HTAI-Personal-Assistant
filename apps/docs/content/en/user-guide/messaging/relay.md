@@ -4,7 +4,7 @@ title: "NousAI Relay"
 description: "Connect NousAI to messaging platforms through a relay connector that owns the platform credentials — enrollment, capabilities, config, and troubleshooting"
 ---
 
-# NousAI Relay (Connector)
+# NousAI Relay (Connector) [#hermes-relay-connector]
 
 :::warning[Experimental]
 Relay is **experimental**. The wire contract, auth scheme, and configuration

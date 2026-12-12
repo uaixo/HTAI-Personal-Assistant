@@ -96,7 +96,7 @@ Reopen your WSL terminal. `ps -p 1 -o comm=` should print `systemd`.
 
 The `metadata` mount option above is important — without it, files on `/mnt/c/...` can't store real Linux permission bits, which breaks things like `chmod +x` on scripts under Windows paths.
 
-### Install NousAI inside WSL
+### Install NousAI inside WSL [#install-hermes-inside-wsl]
 
 Once you have a WSL2 shell open:
 
@@ -121,7 +121,7 @@ This is the part that trips up the most people. There are **two filesystems**, a
 
 Both are real, both work, but they are **not the same filesystem** — they're bridged by a 9P network protocol under the hood. That has real performance and semantic consequences.
 
-### Where to put NousAI and your projects
+### Where to put NousAI and your projects [#where-to-put-hermes-and-your-projects]
 
 **Rule of thumb: keep everything Linux-ish inside the Linux filesystem.**
 
@@ -197,7 +197,7 @@ WSL2 runs in a lightweight VM with its own network stack. That means `localhost`
 
 Two cases come up constantly.
 
-### Case 1 — NousAI in WSL talks to a service on Windows
+### Case 1 — NousAI in WSL talks to a service on Windows [#case-1--hermes-in-wsl-talks-to-a-service-on-windows]
 
 Most common: you're running **Ollama, LM Studio, or a llama-server on Windows**, and NousAI (inside WSL) needs to hit it.
 
@@ -210,7 +210,7 @@ Short version:
 
 For the full table (Ollama / LM Studio / vLLM / SGLang bind addresses, firewall rule one-liners, dynamic IP helpers, Hyper-V firewall workaround), follow the link above — don't duplicate it.
 
-### Case 2 — Something on Windows (or your LAN) talks to NousAI in WSL
+### Case 2 — Something on Windows (or your LAN) talks to NousAI in WSL [#case-2--something-on-windows-or-your-lan-talks-to-hermes-in-wsl]
 
 This is the reverse direction and is less documented elsewhere, but it's what you need for:
 
@@ -257,11 +257,11 @@ Because the WSL VM IP drifts on each restart in NAT mode, a one-shot rule surviv
 
 For webhooks from cloud messaging providers (Telegram `setWebhook`, Slack events, etc.), don't fight port-forwarding — use `cloudflared` tunnels. See the [webhooks guide](./messaging/webhooks.mdx).
 
-## Running NousAI services long-term on Windows
+## Running NousAI services long-term on Windows [#running-hermes-services-long-term-on-windows]
 
 The NousAI [Tool Gateway](./features/tool-gateway.mdx) and the API server are long-lived processes. In WSL2 you have a few options for keeping them up.
 
-### Desktop shortcut for opening NousAI quickly
+### Desktop shortcut for opening NousAI quickly [#desktop-shortcut-for-opening-hermes-quickly]
 
 If you just want a double-click launcher for an interactive NousAI shell, create
 it on the Windows side and have it jump into WSL for you:

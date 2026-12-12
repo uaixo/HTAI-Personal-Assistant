@@ -152,7 +152,7 @@ unavailable; WSL is an alternative, not a requirement of the current design.
 The platform markers in `pyproject.toml` define the packaged dependency set.
 A general gateway or voice feature claim does not override those markers.
 
-## How NousAI runs shell commands on Windows
+## How NousAI runs shell commands on Windows [#how-hermes-runs-shell-commands-on-windows]
 
 NousAI's terminal tool runs commands through **Git Bash**, same strategy Claude Code uses. This sidesteps the POSIX-vs-Windows gap without rewriting every tool.
 
@@ -334,7 +334,7 @@ On Windows ARM64, the pinned Chromium is the x64 build and runs under
 Windows' x64 emulation. This differs from the native ARM64 Python runtime.
 See [Browser automation](./features/browser.md) for browser sources.
 
-## Running NousAI on Windows — practical notes
+## Running NousAI on Windows — practical notes [#running-hermes-on-windows--practical-notes]
 
 ### PATH after install
 

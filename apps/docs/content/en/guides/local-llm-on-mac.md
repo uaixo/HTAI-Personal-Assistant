@@ -216,7 +216,7 @@ Both backends tested on the same machine (Apple M5 Max, 128 GB unified memory) r
 
 ---
 
-## Connect to NousAI
+## Connect to NousAI [#connect-to-hermes]
 
 Once your local server is running:
 

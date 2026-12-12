@@ -4,7 +4,7 @@ title: "在 NousAI 中使用 MCP"
 description: "将 MCP 服务器连接到 NousAI、过滤其工具并在实际工作流中安全使用的实践指南"
 ---
 
-# 在 NousAI 中使用 MCP
+# 在 NousAI 中使用 MCP [#在-hermes-中使用-mcp]
 
 本页的 Python 依赖命令使用 [PM 准备的源码环境](../reference/package-management.md#developer-workflow)。
 依赖变更后，请重新激活该 checkout 并重启 NousAI。

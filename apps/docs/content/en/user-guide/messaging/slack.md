@@ -202,7 +202,7 @@ Member IDs look like `U01ABC2DEF3`. You need your own Member ID at minimum.
 
 ---
 
-## Step 8: Configure NousAI
+## Step 8: Configure NousAI [#step-8-configure-hermes]
 
 Add the following to your `~/.hermes/.env` file:
 

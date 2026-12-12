@@ -3,7 +3,7 @@ title: "Observer Hooks"
 description: "Read-only telemetry contract for plugins: event families, correlation IDs, payload safety"
 ---
 
-# NousAI Observer Hooks
+# NousAI Observer Hooks [#hermes-observer-hooks]
 
 NousAI observer hooks are the read-only telemetry contract for plugins that
 need to reconstruct agent execution without changing runtime behavior. This

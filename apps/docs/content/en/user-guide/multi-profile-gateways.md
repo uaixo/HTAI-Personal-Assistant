@@ -1241,7 +1241,7 @@ the host gateway with `gateway.standalone: true` (see
 [No new per-agent gateways](#no-new-per-profile-gateways)), which
 `hermes gateway migrate --multiplex` respects.
 
-### Docker / NousAI Cloud (s6-supervised container)
+### Docker / NousAI Cloud (s6-supervised container) [#docker--hermes-cloud-s6-supervised-container]
 
 Inside the official image every agent has an s6 slot
 (`/run/hermes-service/gateway-<profile>`). The container's boot registers every *named*

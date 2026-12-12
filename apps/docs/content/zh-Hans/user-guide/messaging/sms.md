@@ -35,7 +35,7 @@ SMS gateway（网关）与可选的 [telephony skill](../../reference/skills-cat
 
 ---
 
-## 第二步：配置 NousAI
+## 第二步：配置 NousAI [#第二步配置-hermes]
 
 ### 交互式设置（推荐）
 

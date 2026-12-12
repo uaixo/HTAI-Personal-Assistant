@@ -219,7 +219,7 @@ When `web.search_backend` or `web.extract_backend` aren't set, both fall through
 
 If your provider only supports one capability, leave the other flags at their default (`False`) and the registry will skip it for that tool — users won't see misleading "provider X failed" errors when they're using X only for search and asking the agent to extract.
 
-## How NousAI wires it into the tools
+## How NousAI wires it into the tools [#how-hermes-wires-it-into-the-tools]
 
 The `web_search` and `web_extract` tools live in `tools/web_tools.py`. At call time they:
 

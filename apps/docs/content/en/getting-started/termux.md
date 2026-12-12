@@ -4,7 +4,7 @@ title: "Android / Termux"
 description: "Install NousAI on Android from its signed Termux APT repository"
 ---
 
-# NousAI on Android with Termux
+# NousAI on Android with Termux [#hermes-on-android-with-termux]
 
 :::danger[Termux is currently broken]
 The Termux package does not work reliably right now. A fix is in progress and
