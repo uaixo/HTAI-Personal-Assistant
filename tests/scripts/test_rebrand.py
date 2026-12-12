@@ -63,7 +63,7 @@ def test_line_mode_skips_comment_lines_and_kept_blocks():
 
 @pytest.mark.parametrize(("path", "included"), [
     ("hermes_cli/banner.py", True),
-    ("website/docs/index.md", True),
+    ("apps/docs/content/en/index.mdx", True),
     ("apps/desktop/electron/main.ts", True),
     ("apps/desktop/src/i18n/en.ts", False),
     ("apps/desktop/src/i18n/de_boot.ts", False),
@@ -72,9 +72,9 @@ def test_line_mode_skips_comment_lines_and_kept_blocks():
     ("ui-tui/src/i18n/en/app.ts", False),
     ("locales/en.yaml", False),
     ("plugin-catalog/foo/card.json", False),
-    ("website/src/data/userStories.json", False),
+    ("apps/docs/src/data/userStories.json", False),
     ("website/static/api/model-catalog.json", True),
-    ("website/static/oauth/client-metadata.json", False),
+    ("apps/docs/public/oauth/client-metadata.json", False),
     ("assets/banner.png", False),
     ("uv.lock", False),
     ("hermes_brand.py", False),
