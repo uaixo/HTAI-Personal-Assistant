@@ -40,8 +40,9 @@ def test_config_defaults_and_clamping():
     # Invalid input falls back to the configured default, not a hardcoded 0.5.
     assert ww._sensitivity({"sensitivity": "nope"}) == ww._DEFAULTS["sensitivity"]
     assert ww._sensitivity({}) == ww._DEFAULTS["sensitivity"]
-    assert ww.wake_phrase({"phrase": "hey hermes"}) == "hey hermes"
-    assert ww.wake_phrase({}) == "hey hermes"
+    # A fixed-model engine shows the configured label; the default label is this fork's phrase.
+    assert ww.wake_phrase({"provider": "openwakeword", "phrase": "hey hermes"}) == "hey hermes"
+    assert ww.wake_phrase({"provider": "openwakeword"}) == "hey nousai"
 
 
 def test_wake_surface_enabled_gate():
@@ -66,13 +67,15 @@ def test_looks_like_path():
     assert not _looks_like_path("hey_jarvis")
 
 
+# sherpa leads "auto" on every platform: only it hears the default "hey nousai" (the bundled
+# openWakeWord model detects "hey hermes").
 @pytest.mark.parametrize("system,machine,expected", [
     ("win32", "ARM64", "sherpa"),
-    ("win32", "AMD64", "openwakeword"),
+    ("win32", "AMD64", "sherpa"),
     ("darwin", "x86_64", "sherpa"),
-    ("darwin", "arm64", "openwakeword"),
-    ("linux", "x86_64", "openwakeword"),
-    ("linux", "aarch64", "openwakeword"),
+    ("darwin", "arm64", "sherpa"),
+    ("linux", "x86_64", "sherpa"),
+    ("linux", "aarch64", "sherpa"),
 ])
 @pytest.mark.parametrize("saved", [None, "wake_word: {}\n", "wake_word:\n  provider: auto\n"])
 def test_loaded_wake_defaults_resolve_supported_provider(tmp_path, monkeypatch, system, machine, expected, saved):
@@ -95,6 +98,11 @@ def test_loaded_wake_defaults_resolve_supported_provider(tmp_path, monkeypatch, 
     assert cfg["provider"] == "auto"
     if saved is not None:
         assert path.read_text(encoding="utf-8") == saved
+
+
+def test_auto_falls_back_to_openwakeword_where_sherpa_cannot_install():
+    assert ww._provider({}, supported=lambda extra: extra != "wake-sherpa") == "openwakeword"
+    assert ww._provider({}, supported=lambda extra: extra == "wake-porcupine") == "porcupine"
 
 
 def test_load_wake_word_config_guards_non_dict(monkeypatch):

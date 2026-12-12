@@ -63,7 +63,9 @@ _PROVIDERS: dict[str, tuple[str, str]] = {
     **{k: ("_SherpaKwsEngine", "wake-sherpa") for k in ("sherpa", "sherpa-onnx", "kws", "open")},
     **{k: ("_OpenWakeWordEngine", "wake-openwakeword") for k in ("openwakeword", "oww", "local")},
 }
-_PROVIDER_PREFERENCE = ("openwakeword", "sherpa", "porcupine")
+# sherpa first: it spots the typed phrase, and the bundled openWakeWord model only hears "hey
+# hermes", so this fork's default "hey nousai" needs the open-vocabulary engine.
+_PROVIDER_PREFERENCE = ("sherpa", "openwakeword", "porcupine")
 
 
 class WakeWordInUse(RuntimeError):
@@ -76,7 +78,7 @@ class WakeWordInUse(RuntimeError):
 # frames via wake.feed), or "auto" (local when a device exists, else client).
 _DEFAULTS: dict[str, Any] = {
     "enabled": False, "surface": "auto", "input_device": None, "capture": "auto",
-    "provider": "auto", "phrase": "hey hermes", "sensitivity": 0.6,
+    "provider": "auto", "phrase": "hey nousai", "sensitivity": 0.6,
     # detached-spawn: ok — not a spawn: the wake-word config key (fresh chat session on wake)
     "confirmation_frames": _DEFAULT_CONFIRMATION_FRAMES, "start_new_session": True,
 }
@@ -142,13 +144,13 @@ def _confirmation_frames(cfg: dict[str, Any]) -> int:
 
 def wake_phrase(cfg: Optional[dict[str, Any]] = None) -> str:
     """Human-facing wake phrase label. The open-vocabulary sherpa engine spots the agent's own
-    phrase (``hey <name>`` by default, not the merged config's "hey hermes"), so that is what it
+    phrase (``hey <name>`` by default, not the merged config's "hey nousai"), so that is what it
     advertises; the fixed-model engines keep the configured label."""
     cfg = cfg if cfg is not None else load_wake_word_config()
-    if str(_get(cfg, "provider")).strip().lower() == "sherpa":
+    if _PROVIDERS.get(_provider(cfg), ("",))[0] == "_SherpaKwsEngine":  # "auto" usually resolves here
         from speech.wake_word.phrases import own_wake_phrase
         return own_wake_phrase()
-    return str(_get(cfg, "phrase")) or "hey hermes"
+    return str(_get(cfg, "phrase")) or "hey nousai"
 
 
 def resolve_capture_mode(cfg: Optional[dict[str, Any]] = None, *, prefer_client: bool = False,
