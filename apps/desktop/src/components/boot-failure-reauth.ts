@@ -1,3 +1,5 @@
+import { AGENT_NAME } from '@hermes/shared/brand'
+
 import type { DesktopAuthProvider, DesktopConnectionConfig } from '@/global'
 import { deriveRemoteAuthProviderShape } from '@/lib/desktop-remote-auth'
 import { shellCopy } from '@/lib/shell-copy'
@@ -82,13 +84,20 @@ export function shouldApplyPostBootProgressError(error: string | null | undefine
 // URL mint). By then SSH, the tunnel and the remote backend are up: the dial, its readiness wait, a
 // relay's 4513/4514 close (which carries the host gateway's reason) or the mint failed. They name the
 // gateway, so no SSH reachability or generic SSH sentence may replace them.
+const BRAND_NAME = AGENT_NAME.toLowerCase()
 const GATEWAY_SOCKET_FAILURES = [
   'hermes gateway protocol readiness',
   'hermes gateway connection closed',
   'hermes gateway is not connected',
   'hermes gateway request timed out',
   'could not connect to hermes gateway',
-  'minting the gateway websocket url'
+  'minting the gateway websocket url',
+  // This fork's own messages name the gateway by the brand; the phrases above still match a reason an
+  // upstream host gateway relays.
+  ...['protocol readiness', 'connection closed', 'is not connected', 'request timed out'].map(
+    tail => `${BRAND_NAME} gateway ${tail}`
+  ),
+  `could not connect to ${BRAND_NAME} gateway`
 ] as const
 
 function isGatewaySocketFailure(raw: string): boolean {
