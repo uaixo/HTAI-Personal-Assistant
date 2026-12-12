@@ -1,3 +1,5 @@
+import { AGENT_NAME } from '@hermes/shared/brand'
+
 import { $clarifyRequests, bareChoice, type ClarifyRequest } from './clarify'
 import { $gateway } from './gateway'
 import { answerParkedCard } from './parked-card-answers'
@@ -115,8 +117,10 @@ const NO_RE =
 const YES_WORDS =
   "yes|yeah|yep|yup|sure|ok|okay|alright|all right|approve|approved|approve it|allow|allowed|allow it|confirm|confirmed|go ahead|go for it|do it|run it|proceed|please do|fine|absolutely|definitely|of course|sounds good|correct"
 
-const LEAD_WORDS = 'hermes|um|uh|well|oh'
-const TAIL_WORDS = 'please|thanks|thank you|hermes'
+// The agent answers to its brand name here as well as upstream's.
+const AGENT_WORD = AGENT_NAME.toLowerCase()
+const LEAD_WORDS = `hermes|${AGENT_WORD}|um|uh|well|oh`
+const TAIL_WORDS = `please|thanks|thank you|hermes|${AGENT_WORD}`
 const YES_ONLY_RE = new RegExp(
   `^(?:(?:${LEAD_WORDS}) )*(?:${YES_WORDS})(?: (?:and )?(?:${YES_WORDS}))*(?: (?:${TAIL_WORDS}))*$`
 )
