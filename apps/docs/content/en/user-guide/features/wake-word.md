@@ -81,12 +81,10 @@ backend process.
 | **Porcupine** | Free tier / paid | `PORCUPINE_ACCESS_KEY` | Picovoice engine; built-in keywords + custom `.ppn` files |
 
 The default provider is **`auto`**. It selects the first platform-supported
-engine in this order: **openWakeWord → sherpa → Porcupine**. The platform is
-that of the Python backend, not a remote desktop client:
-
-- **Native Windows ARM64 and Intel macOS:** sherpa (free, no key).
-- **Windows x64, Apple Silicon, and supported Linux targets:** openWakeWord
-  (free, no key).
+engine in this order: **sherpa → openWakeWord → Porcupine**. sherpa comes first
+because it listens for the typed phrase, so it hears the default "hey nousai";
+the bundled openWakeWord model only hears "hey hermes". The platform is that of
+the Python backend, not a remote desktop client.
 
 An explicit provider stays selected, even if this platform does not support it.
 NousAI reports the requirement error instead of silently switching engines.
@@ -160,7 +158,7 @@ wake_word:
   input_device: null           # PortAudio input index or device-name substring; null = process default
   capture: auto               # auto | local | client — where PCM is captured (see Remote desktop)
   provider: auto              # auto | openwakeword | sherpa | porcupine (requires an access key)
-  phrase: "hey hermes"        # cosmetic label only — detection is keyed by the model/keyword below
+  phrase: "hey nousai"        # sherpa: the detected phrase; openWakeWord/Porcupine: a display label
   sensitivity: 0.6            # 0.0-1.0 — higher = stricter (fewer false triggers), consistent across all engines
   confirmation_frames: 3      # openWakeWord only — consecutive over-threshold frames required to fire
   start_new_session: true     # start a fresh session on wake vs. continue the current one
@@ -233,7 +231,8 @@ command records.
 
 ## Using a different phrase
 
-"Hey NousAI" is the default detection phrase with openWakeWord and sherpa.
+"Hey NousAI" is the default detection phrase with sherpa. The bundled openWakeWord model
+detects "hey hermes".
 Porcupine uses its configured keyword instead ("jarvis" by default).
 To wake on something else, the easiest path on supported platforms is the
 open-vocabulary engine:
@@ -331,9 +330,9 @@ download the `.ppn`, and:
 wake_word:
   enabled: true
   provider: porcupine
-  phrase: "hey hermes"
+  phrase: "hey nousai"
   porcupine:
-    keyword: ~/.hermes/wakewords/hey_hermes.ppn
+    keyword: ~/.hermes/wakewords/hey_nousai.ppn
 ```
 
 Set your access key in `~/.hermes/.env`:
