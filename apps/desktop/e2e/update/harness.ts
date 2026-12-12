@@ -17,11 +17,13 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
+import { AGENT_NAME } from '@hermes/shared/brand'
 import { _electron, type ElectronApplication, expect, type Page } from '@playwright/test'
 
 import { type CoreSandbox, type ProcInfo, providerConfigYaml, sandboxProcesses } from '../core/harness'
 import { processesRunningFrom } from '../core/process-census'
 import { type ScriptedProvider, startScriptedProvider } from '../core/provider'
+import { DISCOVERY_SPLASHES_SEEN, seedUiPreferences } from '../ui-preferences-seed'
 
 import { gatedOn, KNOWN } from './gates'
 import { type GithubEdge, startGithubEdge } from './github-edge'
@@ -118,10 +120,15 @@ export interface InstallSession {
  * The pristine install, the scripted provider configured as the user's
  * endpoint, and the GitHub edge the install's update check goes through.
  */
-export async function startInstallSession(): Promise<InstallSession> {
+export async function startInstallSession(options?: { seedDiscoverySplashes?: boolean }): Promise<InstallSession> {
   const facts = restoreInstall()
   const provider = await startScriptedProvider()
   configureProvider(facts, provider.url)
+
+  if (options?.seedDiscoverySplashes !== false) {
+    seedUiPreferences(facts.hermesHome, DISCOVERY_SPLASHES_SEEN, { overwrite: false })
+  }
+
   const edge = await startGithubEdge(facts.sandboxRoot, facts.origin, facts.env.SSL_CERT_FILE)
   // The install's own shell env (a user who works behind the proxy) sees the same edge.
   const env = appEnv(facts, edge.env)
@@ -148,7 +155,7 @@ export function releaseDir(facts: InstallFacts): string {
 /** The packaged executable `hermes desktop` built into the install (electron-builder names it after productName). */
 export function packagedExe(facts: InstallFacts): string {
   const dir = releaseDir(facts)
-  const name = fs.readdirSync(dir).find(entry => /^hermes$/i.test(entry))
+  const name = fs.readdirSync(dir).find(entry => entry.toLowerCase() === AGENT_NAME.toLowerCase())
 
   if (!name) {
     throw new Error(`no packaged NousAI executable in ${dir}: ${fs.readdirSync(dir).join(', ')}`)
@@ -463,7 +470,9 @@ export async function openAbout(page: Page): Promise<void> {
   await page.evaluate(() => {
     location.hash = '#/settings?tab=about'
   })
-  await expect(page.getByRole('button', { name: /check now|update now/i }).first()).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('button', { name: /check now|check for updates|update now/i }).first()).toBeVisible({
+    timeout: 60_000
+  })
 }
 
 /** Force a check against the (local) origin and wait until the About panel offers "Update now". */

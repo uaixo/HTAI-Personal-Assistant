@@ -241,6 +241,8 @@ def test_unreadable_schema_without_cli_names_the_sqlite3_requirement(
     from persistence.sqlite.admin import _lost_and_found as laf
 
     monkeypatch.setattr(laf, "find_sqlite3_cli", lambda: None)
+    # No CLI at all: clear the refusal an earlier real lookup in this process may have recorded.
+    monkeypatch.setattr(laf, "_last_cli_refusal", {})
     with pytest.raises(SessionRecoverySourceError) as excinfo:
         recover_session_database(
             source,

@@ -208,9 +208,9 @@ def run(paths: Iterable[str], *, write: bool) -> list[str]:
         if not is_included(path):
             continue
         handler = handler_for(path)
-        if handler == "ts":
+        if isinstance(handler, str):
             ts_batch.append(path)
-        elif callable(handler) and _rewrite(path, handler, write=write):
+        elif handler is not None and _rewrite(path, handler, write=write):
             changed.append(path)
     changed.extend(rebrand_typescript(ts_batch, write=write))
     return sorted(changed)

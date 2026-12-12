@@ -1,8 +1,10 @@
 // The startup screens a working Webapp never shows, titled from the English catalog the renderer
-// renders (the smoke's Chromium runs in English).
+// renders (the smoke's Chromium runs in English). Branded as the renderer brands its catalogs.
+import { brandCatalog } from '@hermes/shared/brand'
+
 import { enBoot } from '../src/i18n/en_boot.ts'
 
-const { failure } = enBoot.boot
+const { failure } = brandCatalog(enBoot).boot
 
 const STARTUP_FAILURE_SCREENS = [
   // A gateway that is down also ends here, so HERMES_BROWSER_ALLOW_GATEWAY_FAILURE tolerates it.
