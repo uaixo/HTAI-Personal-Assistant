@@ -42,7 +42,19 @@ const STOP_PHRASES: readonly string[] = [
 
 // Optional address prefixes so "hermes stop" / "ok stop" / "hey hermes, stop"
 // still count. Stripped before matching the core phrase.
-const ADDRESS_PREFIXES: readonly string[] = ['hey hermes', 'hey hermes,', 'hermes', 'hermes,', 'ok', 'okay', 'hey']
+const ADDRESS_PREFIXES: readonly string[] = [
+  'hey nousai',
+  'hey nousai,',
+  'nousai',
+  'nousai,',
+  'hey hermes',
+  'hey hermes,',
+  'hermes',
+  'hermes,',
+  'ok',
+  'okay',
+  'hey'
+]
 
 // Normalise: Unicode-compose (so an NFD "отбой" from STT equals the NFC phrase
 // in config.yaml), lowercase, turn punctuation from ANY script into spaces
@@ -126,6 +138,33 @@ export function isVoiceStopCommand(
   }
 
   return false
+}
+
+// Said while a task runs, these stop the TASK (the chat goes on). English only, like the defaults.
+const TASK_CANCEL_PHRASES: readonly string[] = [
+  'cancel that',
+  'cancel it',
+  'cancel the task',
+  'stop that',
+  'stop the task',
+  'never mind',
+  'nevermind',
+  'forget it',
+  'forget that',
+  'scrap that',
+  'abort',
+  'abort that'
+].map(normalize)
+
+/** True when an utterance said mid-task means "stop the task": a stop command or a cancel phrase. */
+export function isVoiceTaskCancel(transcript: string): boolean {
+  const normalized = normalize(transcript)
+
+  return (
+    isVoiceStopCommand(transcript) ||
+    TASK_CANCEL_PHRASES.includes(normalized) ||
+    TASK_CANCEL_PHRASES.includes(stripAddress(normalized))
+  )
 }
 
 /**

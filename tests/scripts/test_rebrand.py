@@ -63,7 +63,7 @@ def test_line_mode_skips_comment_lines_and_kept_blocks():
 
 @pytest.mark.parametrize(("path", "included"), [
     ("hermes_cli/banner.py", True),
-    ("website/docs/index.md", True),
+    ("apps/docs/content/en/index.mdx", True),
     ("apps/desktop/electron/main.ts", True),
     ("apps/desktop/src/i18n/en.ts", False),
     ("apps/desktop/src/i18n/de_boot.ts", False),
@@ -72,9 +72,9 @@ def test_line_mode_skips_comment_lines_and_kept_blocks():
     ("ui-tui/src/i18n/en/app.ts", False),
     ("locales/en.yaml", False),
     ("plugin-catalog/foo/card.json", False),
-    ("website/src/data/userStories.json", False),
+    ("apps/docs/src/data/userStories.json", False),
     ("website/static/api/model-catalog.json", True),
-    ("website/static/oauth/client-metadata.json", False),
+    ("apps/docs/public/oauth/client-metadata.json", False),
     ("assets/banner.png", False),
     ("uv.lock", False),
     ("hermes_brand.py", False),
@@ -123,3 +123,56 @@ def test_main_check_mode_reports_without_writing(tmp_path, monkeypatch, capsys):
     assert (tmp_path / "sample.md").read_text(encoding="utf-8") == f"# {AGENT_NAME}\n"
     assert rebrand.main(["--check"]) == 0
     assert "sample.md" in capsys.readouterr().out
+
+
+DOCS_PAGE = """---
+title: Hermes Cloud
+---
+# Hermes Agent
+
+## Connecting Hermes Desktop to a remote backend
+
+```bash
+## Hermes inside a fence is code, not a heading
+```
+
+## Run a job when Hermes is idle (`ctx.register_idle_task`)
+## Hermes Cloud
+## Hermes Cloud
+## Setup
+## Hermes, pinned [#pinned]
+"""
+
+
+def test_docs_page_heading_the_brand_changes_keeps_the_upstream_anchor():
+    out = rebrand.rebrand_docs_page(DOCS_PAGE).split("\n")
+    assert out[1] == f"title: {AGENT_NAME} Cloud"
+    assert out[3] == f"# {AGENT_NAME} [#hermes-agent]"
+    assert out[5] == f"## Connecting {AGENT_NAME} Desktop to a remote backend [#connecting-hermes-desktop-to-a-remote-backend]"
+    assert "[#" not in out[8]
+    assert out[11] == (f"## Run a job when {AGENT_NAME} is idle (`ctx.register_idle_task`)"
+                       " [#run-a-job-when-hermes-is-idle-ctxregister_idle_task]")
+    assert out[12:16] == [f"## {AGENT_NAME} Cloud [#hermes-cloud]", f"## {AGENT_NAME} Cloud [#hermes-cloud-1]",
+                          "## Setup", f"## {AGENT_NAME}, pinned [#pinned]"]
+    assert rebrand.rebrand_docs_page("\n".join(out)) == "\n".join(out)
+
+
+@pytest.mark.parametrize(("heading", "anchor"), [
+    ("Hermes Mod — Visual Skin Editor", "hermes-mod--visual-skin-editor"),
+    ("将 Hermes 作为 MCP 服务器运行", "将-hermes-作为-mcp-服务器运行"),
+    ("[Hermes](https://example.com) & *friends* ![logo](x.png)", "hermes--friends-"),
+    ("snake_case and _emphasis_ in \\_Hermes\\_", "snake_case-and-emphasis-in-_hermes_"),
+])
+def test_docs_anchor_matches_the_github_slug_of_the_upstream_heading(heading, anchor):
+    assert rebrand.github_slug(rebrand.heading_text(heading)) == anchor
+
+
+@pytest.mark.parametrize(("path", "transform"), [
+    ("apps/docs/content/en/reference/faq.md", "rebrand_docs_page"),
+    ("apps/docs/content/zh-Hans/user-guide/cli.mdx", "rebrand_docs_page"),
+    ("apps/docs/content/en/user-guide/skills/bundled/x/y.md", "rebrand_lines"),
+    ("apps/docs/content/en/reference/skills-catalog.md", "rebrand_lines"),
+    ("README.md", "rebrand_lines"),
+])
+def test_only_hand_written_docs_pages_get_heading_anchors(path, transform):
+    assert rebrand.handler_for(path) is getattr(rebrand, transform)

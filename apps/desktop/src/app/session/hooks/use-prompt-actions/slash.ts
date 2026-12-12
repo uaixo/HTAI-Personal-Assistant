@@ -1,4 +1,4 @@
-import { skillInvocationText } from '@hermes/shared'
+import { LOCAL_CONNECTION_ID, skillInvocationText } from '@hermes/shared'
 import { mergeUsage, parseCommandDispatch, parseSlashCommand, randomUuid } from '@hermes/shared'
 import { type MutableRefObject, useCallback, useRef } from 'react'
 
@@ -31,8 +31,10 @@ import { openCommandPalettePage } from '@/store/command-palette'
 import { markCompressDeferred } from '@/store/compaction'
 import { $composerAttachments, setComposerDraft } from '@/store/composer'
 import { beginProfilePick } from '@/store/default-profile'
+import { noteCommittedDraftOwner } from '@/store/draft-url-sync'
+import { activeGatewayConnectionId } from '@/store/gateway'
 import { applyGoalStatusText } from '@/store/goals'
-import { dismissNotification, notify, notifyError } from '@/store/notifications'
+import { dismissNotification, notify, notifyError, RECOVERY_ACTIONS } from '@/store/notifications'
 import { setPetScale } from '@/store/pet-gallery'
 import { $petGenInput, openPetGenerate } from '@/store/pet-generate'
 import {
@@ -105,6 +107,9 @@ import {
 export const SESSION_COMPRESS_TIMEOUT_MS = 660_000
 const WAKE_START_TIMEOUT_MS = 180_000
 
+const compressNoticeAction = (summary: NonNullable<SessionCompressResponse['summary']>) =>
+  summary.blocked_by_data_policy ? { action: RECOVERY_ACTIONS.openCompressionModel() } : {}
+
 const wakeDeviceLabel = (device?: WakeInputDeviceStatus): string => {
   if (!device) {
     return 'system default'
@@ -120,7 +125,7 @@ const renderWakeStatus = (status: WakeStatusResponse): string => {
   const lines = [
     'Wake Word Status',
     `State: ${status.listening ? 'LISTENING' : 'OFF'}`,
-    `Phrase: "${status.phrase?.trim() || 'hey hermes'}"`,
+    `Phrase: "${status.phrase?.trim() || 'hey nousai'}"`,
     `Provider: ${status.provider?.trim() || 'unknown'}`,
     `Surface: ${status.owner_surface?.trim() || status.configured_surface?.trim() || 'auto'}`,
     `Input: ${wakeDeviceLabel(status.input_device)}`
@@ -996,6 +1001,7 @@ export function useSlashCommand(deps: SlashCommandDeps) {
               }
 
               notify({
+                ...compressNoticeAction(result.summary),
                 durationMs: 5_000,
                 id: noticeId,
                 kind: aborted ? 'error' : 'success',
@@ -1251,6 +1257,10 @@ export function useSlashCommand(deps: SlashCommandDeps) {
             // Capture the source the swap landed on (null on the v1 profile path)
             // so the draft's owner matches the socket that will mint it.
             captureNewChatSource()
+            noteCommittedDraftOwner(
+              { connectionId: activeGatewayConnectionId() ?? LOCAL_CONNECTION_ID, profile: key },
+              currentNewChatIntent()
+            )
             notify({ kind: 'success', message: copy.newChatsProfile(match.name) })
           } catch (err) {
             if (intent === currentNewChatIntent()) {

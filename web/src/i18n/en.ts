@@ -421,6 +421,7 @@ export const en: Translations = brandCatalog({
     editDescription: "Edit description",
     descriptionSaved: "Description saved",
     reviewBadge: "review",
+    unfinishedDelete: "Delete did not finish",
     autoGenerate: "Auto-generate",
     generating: "Generating…",
     describeFailed: "Could not generate description",

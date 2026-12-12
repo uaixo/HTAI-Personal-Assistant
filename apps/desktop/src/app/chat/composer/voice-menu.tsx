@@ -21,6 +21,7 @@ import { $wakeWord, toggleWakeWord } from '@/store/wake-word'
 import { ACTIVE_ICON_BTN, GHOST_ICON_BTN } from './control-classes'
 import type { ChatBarState, VoiceStatus } from './types'
 import { VoiceEngineRows } from './voice-engine-rows'
+import { useWakeNotice } from './wake-unheard'
 
 export interface VoiceMenuProps {
   autoSpeak: boolean
@@ -103,8 +104,9 @@ export function VoiceMenu({
   const { t } = useI18n()
   const c = t.composer
   const wake = useStore($wakeWord)
+  const wakeNotice = useWakeNotice(wake.notice)
 
-  const phrase = wake.phrase || 'hey hermes'
+  const phrase = wake.phrase || 'hey nousai'
   const dictating = state.voice.active || voiceStatus !== 'idle'
   const wakeListening = wake.listening
   // Anything live keeps the trigger lit, so a folded menu can never look idle
@@ -123,7 +125,7 @@ export function VoiceMenu({
 
   return (
     <DropdownMenu>
-      <Tip label={wake.notice && !dictating ? `${triggerLabel} — ${wake.notice}` : triggerLabel} placement="control">
+      <Tip label={wakeNotice && !dictating ? `${triggerLabel} — ${wakeNotice}` : triggerLabel} placement="control">
         <DropdownMenuTrigger asChild>
           <Button
             aria-label={triggerLabel}
@@ -193,7 +195,7 @@ export function VoiceMenu({
         <WakeWordMenuItem
           disabled={disabled}
           loadingLabel={t.common.loading}
-          notice={wake.notice}
+          notice={wakeNotice}
           pending={wake.pending}
           wakeLabel={wakeLabel}
           wakeListening={wakeListening}

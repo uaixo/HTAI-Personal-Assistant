@@ -14,7 +14,8 @@ branded as they load (see ``hermes_brand``), which keeps them byte-identical to 
 Python: string constants (never docstrings), located with ``ast``. TypeScript / JavaScript: string and
 template literals and JSX text, located with the TypeScript compiler (``scripts/rebrand_ts.mjs``).
 Everything else (Markdown, YAML, shell, PowerShell, Nix, Rust, JSON, HTML, plists): line by line,
-skipping comment lines where the language has them. A line that carries ``rebrand: keep``, the line
+skipping comment lines where the language has them. A docs-site page (``apps/docs/content``) whose heading
+the brand changes keeps upstream's anchor as an explicit ``[#id]``, so upstream links and deep links still land. A line that carries ``rebrand: keep``, the line
 after such a comment, or a ``rebrand: keep-start`` … ``rebrand: keep-end`` block is left alone.
 """
 
@@ -22,11 +23,13 @@ from __future__ import annotations
 
 import argparse
 import ast
+import html
 import json
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
@@ -45,17 +48,23 @@ HASH_COMMENT_EXTENSIONS = {".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".n
 SLASH_COMMENT_EXTENSIONS = {".rs", ".swift", ".kt", ".java", ".c", ".h", ".cpp", ".hpp", ".m", ".mm"}
 PLAIN_EXTENSIONS = {".md", ".mdx", ".html", ".txt", ".json", ".plist", ".manifest", ".xml", ".css", ".rst"}
 HASH_COMMENT_NAMES = {"Dockerfile", "activate"}
+DOCS_CONTENT_PREFIX = "apps/docs/content/"
+DOCS_PAGE_EXTENSIONS = {".md", ".mdx"}
+# apps/docs/scripts/generate-skill-docs.py writes these from SKILL.md files that are already branded, so
+# it cannot know upstream's heading text; they keep plain line branding to stay byte-equal to its output.
+GENERATED_DOCS_PREFIXES = ("apps/docs/content/en/user-guide/skills/", "apps/docs/content/en/reference/skills-catalog.md",
+                           "apps/docs/content/en/reference/optional-skills-catalog.md")
 
 # Never rewritten: third-party and personal content, lockfiles, the catalogs (branded at load),
 # the OAuth client registration upstream publishes under its own client_id URL, and the brand
 # machinery itself (its inputs ARE the upstream names). The published model catalog under
 # website/static/api/ IS rewritten: a test holds it to the branded build script's output.
 EXCLUDED_PREFIXES = ("plugin-catalog/", "contributors/", "locales/", "ui-tui/src/i18n/en/",
-                     "website/static/oauth/", "apps/desktop/pr-assets/")
+                     "apps/docs/public/oauth/", "apps/desktop/pr-assets/")
 EXCLUDED_FILES = {
     "hermes_brand.py", "scripts/rebrand.py", "scripts/rebrand_ts.mjs", "tests/test_hermes_brand.py",
     "tests/scripts/test_rebrand.py", "apps/shared/src/brand.ts", "apps/shared/src/brand.test.ts",
-    "ui-tui/src/i18n/en.ts", "website/src/data/userStories.json", "uv.lock", "flake.lock",
+    "ui-tui/src/i18n/en.ts", "apps/docs/src/data/userStories.json", "uv.lock", "flake.lock",
 }
 EXCLUDED_PATTERNS = (
     re.compile(r"(^|/)package-lock\.json$"),
@@ -99,6 +108,91 @@ def rebrand_lines(text: str, comment_prefix: str | None = None) -> str:
         skip = index in kept or (comment_prefix is not None and line.lstrip().startswith(comment_prefix))
         out.append(line if skip else brand_text(line))
     return "\n".join(out)
+
+
+# Fumadocs (fumadocs-core remarkHeading) ids a heading by its `[#id]` suffix, else by github-slugger over
+# the heading's flattened text (mdast ``flattenNode``: text, code and HTML values; no image alt, no URLs).
+_ATX_HEADING = re.compile(r"^( {0,3}#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
+_HEADING_ID = re.compile(r"\s*\[#[^\]]+\]\s*$")
+_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+_CODE_SPAN = re.compile(r"(`+)(.+?)(?<!`)\1(?!`)")
+_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_LINK_TARGET = re.compile(r"\]\([^)]*\)")
+_ESCAPED = re.compile(r"\\([!-/:-@\[-`{-~])")
+_EMPHASIS_UNDERSCORES = re.compile(r"(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])")
+_SLUG_KEPT_CATEGORIES = {"Nd", "Nl", "Pc"}
+
+
+def _flatten_markdown(segment: str) -> str:
+    segment = _LINK_TARGET.sub("]", _IMAGE.sub("", segment))
+    escaped_underscore = "\0"
+    segment = segment.replace("\\_", escaped_underscore)
+    segment = _EMPHASIS_UNDERSCORES.sub("", segment).replace(escaped_underscore, "_")
+    return html.unescape(_ESCAPED.sub(r"\1", segment))
+
+
+def heading_text(source: str) -> str:
+    """The plain text Fumadocs slugs for a heading's inline Markdown: code spans verbatim, the rest flattened."""
+    parts, last = [], 0
+    for match in _CODE_SPAN.finditer(source):
+        parts.append(_flatten_markdown(source[last:match.start()]))
+        parts.append(match.group(2))
+        last = match.end()
+    parts.append(_flatten_markdown(source[last:]))
+    return "".join(parts)
+
+
+def github_slug(text: str) -> str:
+    """github-slugger's ``slug``: lowercase, keep letters, marks, digits, ``_``, ``-`` and spaces; spaces become ``-``."""
+    kept = (ch for ch in text.lower() if ch in "- " or unicodedata.category(ch)[0] in "LM"
+            or unicodedata.category(ch) in _SLUG_KEPT_CATEGORIES)
+    return "".join(kept).replace(" ", "-")
+
+
+def _next_slug(seen: dict[str, int], base: str) -> str:
+    """github-slugger's per-page de-duplication: a repeat of ``base`` becomes ``base-1``, ``base-2``, ..."""
+    result = base
+    while result in seen:
+        seen[base] += 1
+        result = f"{base}-{seen[base]}"
+    seen[result] = 0
+    return result
+
+
+def _heading_lines(lines: list[str]) -> Iterable[tuple[int, re.Match[str]]]:
+    """ATX headings outside front matter and fenced code, with their line index."""
+    fence: tuple[str, int] | None = None
+    in_front_matter = bool(lines) and lines[0].strip() == "---"
+    for index, line in enumerate(lines):
+        if in_front_matter:
+            in_front_matter = index == 0 or line.strip() != "---"
+            continue
+        opener = _FENCE.match(line)
+        if opener is not None:
+            marker = opener.group(1)
+            if fence is None:
+                fence = (marker[0], len(marker))
+            elif marker[0] == fence[0] and len(marker) >= fence[1]:
+                fence = None
+            continue
+        heading = _ATX_HEADING.match(line)
+        if fence is None and heading is not None:
+            yield index, heading
+
+
+def rebrand_docs_page(text: str) -> str:
+    """Line branding for a docs-site page; a heading the brand changes keeps upstream's anchor as ``[#id]``."""
+    lines = text.split("\n")
+    kept = kept_lines(lines)
+    branded = rebrand_lines(text).split("\n")
+    seen: dict[str, int] = {}
+    for index, heading in _heading_lines(lines):
+        if _HEADING_ID.search(heading.group(2)):
+            continue
+        anchor = _next_slug(seen, github_slug(heading_text(heading.group(2))))
+        if index not in kept and branded[index] != lines[index] and anchor:
+            branded[index] = f"{heading.group(1)} {brand_text(heading.group(2))} [#{anchor}]"
+    return "\n".join(branded)
 
 
 def _docstring_ids(tree: ast.AST) -> set[int]:
@@ -170,6 +264,9 @@ def handler_for(path: str) -> Callable[[str], str] | str | None:
         return lambda text: rebrand_lines(text, "#")
     if suffix in SLASH_COMMENT_EXTENSIONS:
         return lambda text: rebrand_lines(text, "//")
+    if (suffix in DOCS_PAGE_EXTENSIONS and path.startswith(DOCS_CONTENT_PREFIX)
+            and not path.startswith(GENERATED_DOCS_PREFIXES)):
+        return rebrand_docs_page
     if suffix in PLAIN_EXTENSIONS:
         return rebrand_lines
     return None
