@@ -2,8 +2,8 @@
   "cli-code.claude": {
     "prompt_tokens": {
       "context": 134,
-      "stable": 1836,
-      "volatile": 1247
+      "stable": 1833,
+      "volatile": 1245
     },
     "tool_tokens": 10323,
     "tools": [
@@ -34,8 +34,8 @@
   "cli.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1225,
-      "volatile": 1247
+      "stable": 1222,
+      "volatile": 1245
     },
     "tool_tokens": 10323,
     "tools": [
@@ -66,8 +66,8 @@
   "cli.gemini": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1646,
-      "volatile": 1245
+      "stable": 1643,
+      "volatile": 1244
     },
     "tool_tokens": 10323,
     "tools": [
@@ -98,8 +98,8 @@
   "cli.gpt": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 2420,
-      "volatile": 1243
+      "stable": 2417,
+      "volatile": 1242
     },
     "tool_tokens": 10403,
     "tools": [
@@ -130,8 +130,8 @@
   "cli.hermes": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1225,
-      "volatile": 1247
+      "stable": 1222,
+      "volatile": 1245
     },
     "tool_tokens": 10323,
     "tools": [
@@ -162,8 +162,8 @@
   "cron.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1018,
-      "volatile": 1247
+      "stable": 1015,
+      "volatile": 1246
     },
     "tool_tokens": 10323,
     "tools": [
@@ -194,8 +194,8 @@
   "desktop.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1532,
-      "volatile": 1248
+      "stable": 1529,
+      "volatile": 1246
     },
     "tool_tokens": 10979,
     "tools": [
@@ -227,8 +227,8 @@
   "discord.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1244,
-      "volatile": 1248
+      "stable": 1241,
+      "volatile": 1246
     },
     "tool_tokens": 10323,
     "tools": [
@@ -259,8 +259,8 @@
   "telegram.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1330,
-      "volatile": 1248
+      "stable": 1327,
+      "volatile": 1247
     },
     "tool_tokens": 10323,
     "tools": [
