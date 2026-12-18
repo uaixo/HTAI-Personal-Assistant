@@ -226,9 +226,11 @@ def test_only_auth_and_publish_use_an_environment():
         "auth": "trusted-automation", "publish": "container-publish"}
 
 
-def test_pr_code_is_built_only_on_the_blacksmith_runner():
+def test_pr_code_is_built_only_on_the_build_runner():
     runners = {name: spec.get("runs-on") for name, spec in jobs().items()}
-    assert runners.get("build") == "blacksmith-8vcpu-ubuntu-2404"
+    # This fork runs every job on the standard GitHub-hosted runners (larger runners never start
+    # on a user-owned repository), so the build runner is upstream's Blacksmith label remapped.
+    assert runners.get("build") == "ubuntu-latest"
     assert runners and {name: r for name, r in runners.items() if name != "build"} == {
         name: "ubuntu-24.04" for name in runners if name != "build"}
 
