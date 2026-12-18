@@ -49,13 +49,14 @@ HASH_COMMENT_NAMES = {"Dockerfile", "activate"}
 # Never rewritten: third-party and personal content, lockfiles, the catalogs (branded at load),
 # the OAuth client registration upstream publishes under its own client_id URL, and the brand
 # machinery itself (its inputs ARE the upstream names). The published model catalog under
-# website/static/api/ IS rewritten: a test holds it to the branded build script's output.
+# apps/docs/public/api/ (and its legacy copy under website/static/api/) IS rewritten: a test holds
+# it to the branded build script's output.
 EXCLUDED_PREFIXES = ("plugin-catalog/", "contributors/", "locales/", "ui-tui/src/i18n/en/",
-                     "website/static/oauth/", "apps/desktop/pr-assets/")
+                     "apps/docs/public/oauth/", "apps/desktop/pr-assets/")
 EXCLUDED_FILES = {
     "hermes_brand.py", "scripts/rebrand.py", "scripts/rebrand_ts.mjs", "tests/test_hermes_brand.py",
     "tests/scripts/test_rebrand.py", "apps/shared/src/brand.ts", "apps/shared/src/brand.test.ts",
-    "ui-tui/src/i18n/en.ts", "website/src/data/userStories.json", "uv.lock", "flake.lock",
+    "ui-tui/src/i18n/en.ts", "apps/docs/src/data/userStories.json", "uv.lock", "flake.lock",
 }
 EXCLUDED_PATTERNS = (
     re.compile(r"(^|/)package-lock\.json$"),

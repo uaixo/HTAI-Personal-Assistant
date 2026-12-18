@@ -2,7 +2,7 @@
 
 > **Bundled with NousAI.** Originally authored by [@PCinkusz](https://github.com/PCinkusz) at https://github.com/PCinkusz/hermes-achievements — vendored into `plugins/hermes-achievements/` so it ships with the dashboard out-of-the-box and stays in lockstep with NousAI feature changes. Upstream repo remains the staging ground for new badges and UI iteration.
 >
-> When NousAI is installed via the install script or cloned from source, this plugin auto-registers as a dashboard tab on first `hermes dashboard` launch. No separate install step. See [Built-in Plugins → hermes-achievements](../../website/docs/user-guide/features/built-in-plugins.md) in the main docs.
+> When NousAI is installed via the install script or cloned from source, this plugin auto-registers as a dashboard tab on first `hermes dashboard` launch. No separate install step. See [Built-in Plugins → hermes-achievements](../../apps/docs/content/en/user-guide/features/built-in-plugins.md) in the main docs.
 
 Achievement system for the NousAI Dashboard: collectible, tiered badges generated from real local NousAI session history.
 
