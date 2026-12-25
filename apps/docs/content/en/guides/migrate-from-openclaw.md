@@ -165,7 +165,7 @@ TTS settings are read from **two** OpenClaw config locations with this priority:
 | Gateway auth token | `gateway.auth.token` | `.env` → `HERMES_GATEWAY_TOKEN` | Requires `--migrate-secrets`. Kept for reference only: NousAI does not read this variable. The full gateway section is also archived to `archive/gateway-config.json` |
 | Working directory | `agents.defaults.workspace` | `config.yaml` → `terminal.cwd` | Skipped when the workspace is inside the OpenClaw directory. An existing `terminal.cwd` is kept unless you pass `--overwrite` |
 
-### Archived (no direct NousAI equivalent)
+### Archived (no direct NousAI equivalent) [#archived-no-direct-hermes-equivalent]
 
 These are saved to `~/.hermes/migration/openclaw/<timestamp>/archive/` for manual review:
 

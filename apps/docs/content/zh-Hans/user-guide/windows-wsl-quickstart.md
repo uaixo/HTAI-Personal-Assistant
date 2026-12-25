@@ -95,7 +95,7 @@ wsl --shutdown
 
 上面的 `metadata` 挂载选项很重要 —— 没有它，`/mnt/c/...` 上的文件无法存储真实的 Linux 权限位，这会导致在 Windows 路径下对脚本执行 `chmod +x` 等操作失效。
 
-### 在 WSL 内安装 NousAI
+### 在 WSL 内安装 NousAI [#在-wsl-内安装-hermes]
 
 打开 WSL2 shell 后执行：
 
@@ -120,7 +120,7 @@ hermes
 
 两者都是真实存在的，都可以使用，但它们**不是同一个文件系统** —— 底层通过 9P 网络协议桥接。这带来了真实的性能和语义差异。
 
-### NousAI 和项目应放在哪里
+### NousAI 和项目应放在哪里 [#hermes-和项目应放在哪里]
 
 **经验法则：将所有 Linux 相关内容保留在 Linux 文件系统内。**
 
@@ -196,7 +196,7 @@ WSL2 在轻量级虚拟机中运行，拥有独立的网络栈。这意味着 WS
 
 以下两种情况最为常见。
 
-### 情况一 —— WSL 中的 NousAI 访问 Windows 上的服务
+### 情况一 —— WSL 中的 NousAI 访问 Windows 上的服务 [#情况一--wsl-中的-hermes-访问-windows-上的服务]
 
 最常见的场景：你在 **Windows 上运行 Ollama、LM Studio 或 llama-server**，而 WSL 内的 NousAI 需要访问它。
 
@@ -209,7 +209,7 @@ WSL2 在轻量级虚拟机中运行，拥有独立的网络栈。这意味着 WS
 
 完整表格（Ollama / LM Studio / vLLM / SGLang 绑定地址、防火墙规则一行命令、动态 IP 辅助工具、Hyper-V 防火墙解决方案）请点击上方链接 —— 此处不再重复。
 
-### 情况二 —— Windows（或局域网）上的设备访问 WSL 中的 NousAI
+### 情况二 —— Windows（或局域网）上的设备访问 WSL 中的 NousAI [#情况二--windows或局域网上的设备访问-wsl-中的-hermes]
 
 这是反向情况，其他地方较少记录，但以下场景需要用到：
 
@@ -256,7 +256,7 @@ WSL2 在轻量级虚拟机中运行，拥有独立的网络栈。这意味着 WS
 
 对于来自云端消息服务商的 webhook（Telegram `setWebhook`、Slack 事件等），不建议折腾端口转发 —— 请使用 `cloudflared` 隧道。参见 [webhook 指南](./messaging/webhooks.mdx)。
 
-## 在 Windows 上长期运行 NousAI 服务
+## 在 Windows 上长期运行 NousAI 服务 [#在-windows-上长期运行-hermes-服务]
 
 NousAI 的 [Tool Gateway](./features/tool-gateway.md) 和 API 服务器都是长期运行的进程。在 WSL2 中，有以下几种方式保持它们持续运行。
 

@@ -49,7 +49,7 @@ NousAI does not drop entries to make room. The error asks the agent to remove or
 
 Pack related facts into one entry. Three short entries about one project use more of the limit than one clear entry that says the same thing.
 
-## When NousAI sees a saved entry
+## When NousAI sees a saved entry [#when-hermes-sees-a-saved-entry]
 
 At the start of a session, NousAI takes a snapshot of the enabled memory files for the system prompt. A completed save changes the file. The prompt keeps the earlier snapshot until it is rebuilt.
 

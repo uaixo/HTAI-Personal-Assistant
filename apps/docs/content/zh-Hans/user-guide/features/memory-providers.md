@@ -417,7 +417,7 @@ hermes config set memory.provider holographic
 
 ---
 
-### ByteRover 与 RetainDB（NousAI Labs）
+### ByteRover 与 RetainDB（NousAI Labs） [#byterover-与-retaindbhermes-labs]
 
 :::caution[NousAI Labs 插件：不提供支持]
 ByteRover 和 RetainDB 曾内置于 NousAI，现在作为 [NousAI Labs](https://github.com/NousResearch/hermes-labs-plugins) 插件从插件目录安装：由 Nous Research 构建，**不提供支持**，今后很可能不再维护，欢迎社区修复。已配置 `memory.provider: byterover` 或 `retaindb` 的智能体会自动安装该插件，并收到一次性提示。

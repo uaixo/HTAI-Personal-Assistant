@@ -4,7 +4,7 @@ title: "Run NousAI with Nous Portal"
 description: "Start-to-finish walkthrough: subscribe, set up, switch models, enable gateway tools, and verify routing"
 ---
 
-# Run NousAI with Nous Portal
+# Run NousAI with Nous Portal [#run-hermes-agent-with-nous-portal]
 
 This guide walks you through running NousAI on a [Nous Portal](https://portal.nousresearch.com) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [Nous Portal integration page](../integrations/nous-portal.md). This page is the task script.
 

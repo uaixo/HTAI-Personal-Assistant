@@ -5,7 +5,7 @@ title: "Build a NousAI Plugin"
 description: "Step-by-step guide to building a complete NousAI plugin with tools, hooks, data files, and skills"
 ---
 
-# Build a NousAI Plugin
+# Build a NousAI Plugin [#build-a-hermes-plugin]
 
 :::caution[Legacy native API — use the Python SDK for new plugins]
 `register(ctx)` and direct `ctx.register_*` registration are **deprecated for new Python plugins**. Start with the [Python SDK guide](./sdk-guide.md) (`hermes_sdk`) and the [SDK reference](./sdk/index.md).
@@ -1603,7 +1603,7 @@ def open_skill(name):
 Plugin-registered skills (`ctx.register_skill`) are not on disk under these roots; `find_all_skills()`
 returns the on-disk catalog only.
 
-### Check file paths and read YAML with NousAI's own helpers
+### Check file paths and read YAML with NousAI's own helpers [#check-file-paths-and-read-yaml-with-hermess-own-helpers]
 
 A plugin that reads or writes a path the model chose (an attachment, an export target, a file to
 summarise) should refuse the same paths NousAI's own file tools refuse: credential stores, the
@@ -1653,7 +1653,7 @@ def fetch_models(base_url, api_key):
         return response.read()
 ```
 
-### Read a Retry-After header the way NousAI does
+### Read a Retry-After header the way NousAI does [#read-a-retry-after-header-the-way-hermes-does]
 
 A rate-limited API (HTTP 429 or 503) often says how long to wait in a `Retry-After` header, as a
 number of seconds or as an HTTP date. `agent.retry_utils.parse_retry_after_seconds(value)` turns
@@ -1671,7 +1671,7 @@ def wait_before_retry(response, fallback=5.0):
     time.sleep(fallback if seconds is None else seconds)
 ```
 
-### Price a main-endpoint call with the key NousAI uses
+### Price a main-endpoint call with the key NousAI uses [#price-a-main-endpoint-call-with-the-key-hermes-uses]
 
 NousAI prices a model on a custom OpenAI-compatible endpoint from that endpoint's `/models` list,
 and a keyed endpoint (LiteLLM, vLLM with `--api-key`) answers that list only with its key. A plugin
@@ -1688,7 +1688,7 @@ def pricing_key(base_url):
     return main_endpoint_pricing_key(base_url) or ""
 ```
 
-### Send the NousAI User-Agent header
+### Send the NousAI User-Agent header [#send-the-hermes-user-agent-header]
 
 `hermes_cli.version_info.hermes_user_agent(product)` returns `<product>/<NousAI version>`, for
 example `Hermes-Agent/0.23.1`, for the `User-Agent` header of a request your plugin sends. Pass the
@@ -1702,7 +1702,7 @@ def request_headers(api_key):
     return {"Authorization": f"Bearer {api_key}", "User-Agent": hermes_user_agent("Hermes-Agent")}
 ```
 
-### Call xAI with the credentials NousAI resolves
+### Call xAI with the credentials NousAI resolves [#call-xai-with-the-credentials-hermes-resolves]
 
 `hermes_cli.auth_xai.resolve_xai_http_credentials()` returns `{"provider", "api_key", "base_url"}` for
 a direct xAI HTTP call: the signed-in xAI OAuth account first, then `XAI_API_KEY`, read through the
@@ -2624,7 +2624,7 @@ def register(ctx):
 
 The hook fires before NousAI decides, and the due flags are the values that decision uses. Keys and semantics: [`post_llm_call`](../../user-guide/features/hooks.md#review_signals). To do that work the way NousAI's own review does (a background copy of the session's agent with a narrow tool list), pair the signal with [`ctx.fork_session`](../plugin-llm-access.md#forking-the-sessions-own-agent-ctxfork_session).
 
-### Run a job when NousAI is idle (`ctx.register_idle_task`)
+### Run a job when NousAI is idle (`ctx.register_idle_task`) [#run-a-job-when-hermes-is-idle-ctxregister_idle_task]
 
 Experimental: the signature may change in a later release ([details](../plugin-llm-access.md#idle-tasks-ctxregister_idle_task)).
 
@@ -2694,7 +2694,7 @@ def register(ctx):
     ctx.register_hook("pre_tool_call", guard)
 ```
 
-### Read the root NousAI home's config
+### Read the root NousAI home's config [#read-the-root-hermes-homes-config]
 
 Some settings describe the machine rather than an agent, such as a host's public callback URL or its identity with a managed service. Keep them in the root `config.yaml` and read them with `hermes_cli.config_effective.load_root_config()`. It returns the root home's merged config (defaults included) whatever agent the caller runs in, a multiplexed `/p/<profile>/` request or a process launched with `-p <name>` included. `${VAR}` references resolve against the root's own `.env`, not the calling agent's, and external secret sources are not run. A managed worker only has its session's frozen config: a session in the root home gets that, and a worker serving a named agent raises `RootConfigUnavailable` rather than return the agent's config as the root's.
 
@@ -2705,7 +2705,7 @@ from hermes_cli.config_effective import load_root_config
 callback_url = cfg_get(load_root_config(), "myplugin", "callback_url", default="")
 ```
 
-### Hold new work while NousAI is paused
+### Hold new work while NousAI is paused [#hold-new-work-while-hermes-is-paused]
 
 `hermes pause` (or `/pause`) holds new work until `hermes resume`: cron, Kanban, `/loop` and new gateway turns stop starting it, and work already running is left alone. A plugin that starts agent work on its own, from a webhook, a poller or a platform event outside the normal message path, checks `agent.estop.check_paused(component, logger)` before it starts. It returns `True` while the pause is on, for the agent's own home or the root home. It logs one line to `logger` the first time `component` (a short name for your plugin's trigger) sees the pause, and logs again only after a call with that `component` has seen NousAI unpaused. Nothing is cached, so call it per event rather than once at startup.
 

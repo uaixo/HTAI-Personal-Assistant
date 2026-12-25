@@ -21,7 +21,7 @@
 - **Server URL**（例如 `http://192.168.1.10:1234`）
 - **Server Password**
 
-### 3. 配置 NousAI
+### 3. 配置 NousAI [#3-配置-hermes]
 
 运行设置向导：
 

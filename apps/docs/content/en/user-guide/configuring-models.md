@@ -331,7 +331,7 @@ Three things to check:
 2. **Is `provider` set to something other than `auto`?** If the field shows `auto`, the task is still using your main model. Click **Change** and pick a real provider.
 3. **Is the provider authenticated?** If you assigned `minimax` to a task but don't have a MiniMax API key, NousAI does not switch to another provider on its own. It tries that task's `fallback_chain` if you configured one; otherwise the task fails with an error such as `Provider 'minimax' is set in config.yaml but no API key was found. Set the MINIMAX_API_KEY environment variable, or switch to a different provider with hermes model.` Add the credential, declare a `fallback_chain` (see [Fallback Providers](./features/fallback-providers.md)), or pick a different provider for the task.
 
-### I picked a model but NousAI switched providers on me
+### I picked a model but NousAI switched providers on me [#i-picked-a-model-but-hermes-switched-providers-on-me]
 
 On OpenRouter (or any aggregator), bare model names resolve *within* the aggregator first. So `claude-sonnet-4` on OpenRouter becomes `anthropic/claude-sonnet-4.6`, staying on your OpenRouter auth. But if you typed `claude-sonnet-4` on a native Anthropic auth, it would stay as `claude-sonnet-4-6`. If you see an unexpected provider switch, check that your current provider is what you expect — the picker always shows the current main at the top of the dialog.
 

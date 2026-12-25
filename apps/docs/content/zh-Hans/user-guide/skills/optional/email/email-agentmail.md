@@ -62,7 +62,7 @@ mcp_servers:
       AGENTMAIL_API_KEY: "am_your_key_here"
 ```
 
-### 3. 重启 NousAI
+### 3. 重启 NousAI [#3-重启-hermes]
 ```bash
 hermes
 ```

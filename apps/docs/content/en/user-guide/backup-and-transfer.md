@@ -17,7 +17,7 @@ On a Webapp that NousAI Cloud itself serves, the section is called **Backup** an
 
 **Back up** runs [`hermes backup`](../reference/cli-commands.md#hermes-backup) on the agent Settings is showing, then asks where to save the zip. The zip holds the whole NousAI home: every agent, memory, persona, skills, conversations, scheduled jobs, settings, and your keys and logins (`.env`, `auth.json`). Keep it private. To restore it, run `hermes import <zip>`.
 
-## Transfer to NousAI Cloud
+## Transfer to NousAI Cloud [#transfer-to-hermes-cloud]
 
 **Why move to NousAI Cloud?** The section opens with the short answer:
 

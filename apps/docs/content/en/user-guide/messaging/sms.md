@@ -36,7 +36,7 @@ The SMS gateway shares credentials with the optional [telephony skill](../../ref
 
 ---
 
-## Step 2: Configure NousAI
+## Step 2: Configure NousAI [#step-2-configure-hermes]
 
 ### Interactive setup (recommended)
 

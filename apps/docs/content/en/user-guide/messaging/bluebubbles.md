@@ -21,7 +21,7 @@ In BlueBubbles Server → **Settings → API**, note:
 - **Server URL** (e.g., `http://192.168.1.10:1234`)
 - **Server Password**
 
-### 3. Configure NousAI
+### 3. Configure NousAI [#3-configure-hermes]
 
 Run the setup wizard:
 

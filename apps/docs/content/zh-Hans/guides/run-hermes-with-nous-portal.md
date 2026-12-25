@@ -4,7 +4,7 @@ title: "通过 Nous Portal 运行 NousAI"
 description: "完整操作指南：订阅、配置、切换模型、启用 gateway 工具并验证路由"
 ---
 
-# 通过 Nous Portal 运行 NousAI
+# 通过 Nous Portal 运行 NousAI [#通过-nous-portal-运行-hermes-agent]
 
 本指南带你从头到尾完成在 [Nous Portal](https://portal.nousresearch.com) 订阅下运行 NousAI 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [Nous Portal 集成页面](../integrations/nous-portal.md)。本页是操作步骤脚本。
 

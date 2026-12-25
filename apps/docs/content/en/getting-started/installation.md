@@ -72,7 +72,7 @@ from **Settings → Machines**; see
 - **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 :::
 
-### Without NousAI Desktop:
+### Without NousAI Desktop: [#without-hermes-desktop]
 For a command-line only install without NousAI Desktop, run:
 
 #### Linux / macOS / WSL2

@@ -55,7 +55,7 @@ Copy the `https://...` URL — you'll set it as the webhook URL below. **Leave t
 
 ---
 
-## Step 3: Configure NousAI
+## Step 3: Configure NousAI [#step-3-configure-hermes]
 
 Add to `~/.hermes/.env`:
 

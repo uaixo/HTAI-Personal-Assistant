@@ -27,7 +27,7 @@ description: "使用 Socket Mode 将 NousAI 设置为 Slack 机器人"
 
 最快的方式是粘贴 NousAI 为你生成的 manifest（清单文件）。它会一次性声明所有内置斜杠命令（`/btw`、`/stop`、`/model`……）、所有必需的 OAuth 权限范围、所有事件订阅，并启用 Socket Mode。
 
-### 方式 A：使用 NousAI 生成的 manifest（推荐）
+### 方式 A：使用 NousAI 生成的 manifest（推荐） [#方式-a使用-hermes-生成的-manifest推荐]
 
 1. 生成 manifest：
    ```bash
@@ -169,7 +169,7 @@ Member ID 格式类似 `U01ABC2DEF3`。你至少需要自己的 Member ID。
 
 ---
 
-## 第八步：配置 NousAI
+## 第八步：配置 NousAI [#第八步配置-hermes]
 
 将以下内容添加到你的 `~/.hermes/.env` 文件：
 

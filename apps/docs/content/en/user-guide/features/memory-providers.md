@@ -701,7 +701,7 @@ Supermemory used to ship inside the NousAI tree (and as the `hermes-agent[superm
 
 What changes on disk: the plugin appears in `~/.hermes/plugins/supermemory/` and `config.yaml` gains `plugins.enabled: [supermemory]`. The Supermemory SDK is installed from the plugin's own package metadata, so the `hermes-agent[supermemory]` extra is no longer needed. `memory.provider`, `$HERMES_HOME/supermemory.json`, the `SUPERMEMORY_*` keys in `.env` and the memories stored in your Supermemory account are untouched. Verify with `hermes memory status` (provider active) and `hermes plugins list` (plugin installed and enabled).
 
-### ByteRover and RetainDB (NousAI Labs)
+### ByteRover and RetainDB (NousAI Labs) [#byterover-and-retaindb-hermes-labs]
 
 :::caution[NousAI Labs plugins: not supported]
 ByteRover and RetainDB used to ship inside NousAI. They now install from the plugin catalog as

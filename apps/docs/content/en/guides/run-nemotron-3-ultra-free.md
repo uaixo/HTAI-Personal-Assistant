@@ -4,7 +4,7 @@ title: "Run Nemotron 3 Ultra in NousAI"
 description: "Use NVIDIA Nemotron 3 Ultra in NousAI through OpenRouter's free variant or NVIDIA Build"
 ---
 
-# Run Nemotron 3 Ultra in NousAI
+# Run Nemotron 3 Ultra in NousAI [#run-nemotron-3-ultra-in-hermes-agent]
 
 **Nemotron 3 Ultra** is NVIDIA's open frontier model, and NousAI supports it out of the box.
 
@@ -19,7 +19,7 @@ Nemotron 3 Ultra was free on [Nous Portal](https://portal.nousresearch.com) for 
 
 ## Option A — OpenRouter (free variant)
 
-### 1. Install NousAI
+### 1. Install NousAI [#1-install-hermes-agent]
 
 On macOS/Linux/WSL2/Android, run
 

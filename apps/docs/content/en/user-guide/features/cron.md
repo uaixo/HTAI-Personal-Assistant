@@ -23,7 +23,7 @@ Cron jobs can:
 
 All of this is available to NousAI itself through the `cronjob_manage` tool, so you can create, pause, edit, and remove jobs by asking in plain language — no CLI required.
 
-### Jobs NousAI schedules for you
+### Jobs NousAI schedules for you [#jobs-hermes-schedules-for-you]
 
 NousAI is proactive with jobs: when you mention something time-bound or worth watching for yourself (an appointment, a trip, a deadline, a habit, a reply you owe, a price or page to re-check), it creates a job that would help, usually a one-shot or a few runs, and tells you in one line what it scheduled. How much it asks first depends on what the job can do, worked out from the job as it will be saved (its delivery target, any script, its toolsets) and from where the request came from, never from the model's own claim:
 

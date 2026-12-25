@@ -5,7 +5,7 @@ sidebar_label: "NousAI Mobile"
 description: "Connect the NousAI Mobile app to your self-hosted NousAI gateway over Tailscale Serve or Cloudflare Tunnel with Nous Portal OAuth and end-to-end encrypted push notifications."
 ---
 
-# NousAI Mobile
+# NousAI Mobile [#hermes-mobile]
 
 The **NousAI Mobile** app connects directly to the same **NousAI gateway** (`hermes gateway`, Webapp listener on default port `9120`) that powers the **NousAI Desktop** app, the browser Webapp, CLI, TUI, and your messaging channels — sharing the same sessions, memory, skills, and routines.
 
@@ -13,7 +13,7 @@ The **NousAI Mobile** app connects directly to the same **NousAI gateway** (`her
 If you don't want to self-host, configure a tunnel, or keep a computer awake as a background service, **[NousAI Cloud](https://portal.nousresearch.com/cloud)** in Nous Portal gives you a turnkey one-click managed NousAI instance you can connect to directly from the **NousAI Mobile** app, the **NousAI Desktop** app, and browsers.
 :::
 
-## 1. Update NousAI on your host machine
+## 1. Update NousAI on your host machine [#1-update-hermes-on-your-host-machine]
 
 Update NousAI directly inside the **NousAI Desktop** app, or run `hermes update` from a terminal:
 
@@ -123,7 +123,7 @@ Authenticate with **Nous Portal OAuth** (strongly recommended over basic usernam
 
   Confirm `hermes webapp --status` reports `Serving at http://127.0.0.1:9120` (restarting the gateway guarantees the listener picked up your new `webapp.public_url` and OAuth registration).
 
-## 5. Connect the NousAI Mobile app
+## 5. Connect the NousAI Mobile app [#5-connect-the-hermes-mobile-app]
 
 - **Over Tailscale Serve:**
   1. Open the **Tailscale** app on your phone and confirm it is **Connected** and shows your host peer.
@@ -165,7 +165,7 @@ For other sign-in providers (such as self-hosted OIDC or deployment session toke
 
 ## FAQ
 
-### Where do I download the official NousAI Mobile app?
+### Where do I download the official NousAI Mobile app? [#where-do-i-download-the-official-hermes-mobile-app]
 
 Install the app published by **Nous Research**:
 
@@ -183,7 +183,7 @@ Only sign in or enter API keys in apps published by **Nous Research**. If you en
 
 If your phone runs an older OS version, use the web app at [portal.nousresearch.com](https://portal.nousresearch.com).
 
-### Do I need a subscription to use NousAI Mobile with a self-hosted NousAI?
+### Do I need a subscription to use NousAI Mobile with a self-hosted NousAI? [#do-i-need-a-subscription-to-use-hermes-mobile-with-a-self-hosted-hermes-agent]
 
 No. You do not need a Nous Cloud subscription to connect NousAI Mobile to your own self-hosted gateway. Choose **Connect to a Self-Hosted Server** on the welcome screen and follow Steps 1–6 above. In-app subscriptions and credit packs are only for [NousAI Cloud](https://portal.nousresearch.com/cloud) instances and Portal credits.
 

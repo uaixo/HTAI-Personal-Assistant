@@ -208,7 +208,7 @@ curl -s http://127.0.0.1:8000/v1/models | jq '.data[].id'
 
 ---
 
-## 连接 NousAI
+## 连接 NousAI [#连接-hermes]
 
 本地服务器启动后：
 

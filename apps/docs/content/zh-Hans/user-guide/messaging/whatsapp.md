@@ -86,7 +86,7 @@ hermes whatsapp
 
 ---
 
-## 第三步：配置 NousAI
+## 第三步：配置 NousAI [#第三步配置-hermes]
 
 在 `~/.hermes/.env` 文件中添加以下内容：
 

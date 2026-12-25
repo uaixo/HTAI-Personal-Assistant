@@ -4,7 +4,7 @@ title: "在 NousAI 中使用 SOUL.md"
 description: "如何使用 SOUL.md 塑造 NousAI 的默认风格，哪些内容应放在其中，以及它与 AGENTS.md 和 /personality 的区别"
 ---
 
-# 在 NousAI 中使用 SOUL.md
+# 在 NousAI 中使用 SOUL.md [#在-hermes-中使用-soulmd]
 
 `SOUL.md` 是你的 NousAI 实例的**主要身份标识**。它是系统提示词（system prompt）中的第一项内容——定义了 Agent 是谁、如何表达，以及应避免什么。
 
@@ -63,7 +63,7 @@ $HERMES_HOME/SOUL.md
 - 如果你已有 `SOUL.md`，NousAI 不会覆盖它
 - 如果文件存在但为空，NousAI 不会从中向提示词添加任何内容
 
-## NousAI 如何使用它
+## NousAI 如何使用它 [#hermes-如何使用它]
 
 NousAI 启动会话时，会从 `HERMES_HOME` 读取 `SOUL.md`，扫描其中的提示词注入（prompt-injection）模式，必要时进行截断，并将其作为 **Agent 身份标识**——系统提示词中的第 1 个槽位。这意味着 `SOUL.md` 会完全替换内置的默认身份文本。
 
@@ -235,7 +235,7 @@ vim ~/.hermes/SOUL.md
 
 ## 故障排查
 
-### 我编辑了 SOUL.md，但 NousAI 听起来还是一样
+### 我编辑了 SOUL.md，但 NousAI 听起来还是一样 [#我编辑了-soulmd但-hermes-听起来还是一样]
 
 检查：
 - 你编辑的是 `~/.hermes/SOUL.md` 或 `$HERMES_HOME/SOUL.md`
@@ -244,7 +244,7 @@ vim ~/.hermes/SOUL.md
 - 编辑后已重启会话
 - 没有 `/personality` 覆盖层主导了结果
 
-### NousAI 忽略了我 SOUL.md 中的部分内容
+### NousAI 忽略了我 SOUL.md 中的部分内容 [#hermes-忽略了我-soulmd-中的部分内容]
 
 可能原因：
 - 更高优先级的指令覆盖了它

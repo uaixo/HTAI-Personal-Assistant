@@ -90,7 +90,7 @@ System User tokens don't expire unless you explicitly revoke them.
 
 ---
 
-## Exposing NousAI to the internet
+## Exposing NousAI to the internet [#exposing-hermes-to-the-internet]
 
 The Cloud API delivers inbound messages by HTTPS POST to your webhook URL — that means the NousAI gateway has to be reachable from Meta's servers.  Three common ways:
 

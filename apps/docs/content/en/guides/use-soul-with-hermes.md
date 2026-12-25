@@ -4,7 +4,7 @@ title: "Use SOUL.md with NousAI"
 description: "How to use SOUL.md to shape NousAI's default voice, what belongs there, and how it differs from AGENTS.md and /personality"
 ---
 
-# Use SOUL.md with NousAI
+# Use SOUL.md with NousAI [#use-soulmd-with-hermes]
 
 `SOUL.md` is the **primary identity** for your NousAI instance. It's the first thing in the system prompt — it defines who the agent is, how it speaks, and what it avoids.
 
@@ -63,7 +63,7 @@ Important:
 - if you already have a `SOUL.md`, NousAI does not overwrite it
 - if the file exists but is empty, NousAI adds nothing from it to the prompt
 
-## How NousAI uses it
+## How NousAI uses it [#how-hermes-uses-it]
 
 When NousAI starts a session, it reads `SOUL.md` from `HERMES_HOME`, scans it for prompt-injection patterns, truncates it if needed, and uses it as the **agent identity** — slot #1 in the system prompt. This means SOUL.md completely replaces the built-in default identity text.
 
@@ -237,7 +237,7 @@ That iterative approach works better than trying to design the perfect personali
 
 ## Troubleshooting
 
-### I edited SOUL.md but NousAI still sounds the same
+### I edited SOUL.md but NousAI still sounds the same [#i-edited-soulmd-but-hermes-still-sounds-the-same]
 
 Check:
 - you edited `~/.hermes/SOUL.md` or `$HERMES_HOME/SOUL.md`
@@ -246,7 +246,7 @@ Check:
 - your session was restarted after the edit
 - a `/personality` overlay is not dominating the result
 
-### NousAI is ignoring parts of my SOUL.md
+### NousAI is ignoring parts of my SOUL.md [#hermes-is-ignoring-parts-of-my-soulmd]
 
 Possible causes:
 - higher-priority instructions are overriding it

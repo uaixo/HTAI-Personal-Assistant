@@ -104,7 +104,7 @@ sign-in click opens at most one window.
   older, or lacks a login record from before the update, Desktop reports that it could not
   confirm remote sign-out. You don't need to sign in again just to upgrade.
 
-## NousAI Cloud
+## NousAI Cloud [#hermes-cloud]
 
 NousAI Cloud machines live on **Settings → Machines → NousAI Cloud**. That page
 looks and works the same in the Desktop app and in the

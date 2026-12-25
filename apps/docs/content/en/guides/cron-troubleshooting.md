@@ -99,7 +99,7 @@ cron:
   wrap_response: false
 ```
 
-### Check 5: Relay-fronted platforms (NousAI Cloud / Team Gateway)
+### Check 5: Relay-fronted platforms (NousAI Cloud / Team Gateway) [#check-5-relay-fronted-platforms-hermes-cloud--team-gateway]
 
 When a platform's credential lives in the relay connector (e.g. Slack or Discord fronted by a Team Gateway) rather than in your local `.env`, the **running gateway's live relay adapter is the only sender** — there is no standalone delivery path.
 

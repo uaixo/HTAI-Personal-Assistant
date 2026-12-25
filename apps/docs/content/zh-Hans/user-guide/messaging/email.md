@@ -43,7 +43,7 @@ Email 适配器使用 Python 内置的 `imaplib`、`smtplib` 和 `email` 模块�
 
 ---
 
-## 第一步：配置 NousAI
+## 第一步：配置 NousAI [#第一步配置-hermes]
 
 最简便的方式：
 

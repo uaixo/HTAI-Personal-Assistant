@@ -113,7 +113,7 @@ This writes [ATOF events](https://docs.nvidia.com/nemo/relay/v1.0.0/configure-pl
 
 `enable_full_payloads = false` reduces repeated model history; it does **not** remove prompts, responses, tool arguments, or tool results. Treat the file as sensitive.
 
-### 2. Select the file and run NousAI
+### 2. Select the file and run NousAI [#2-select-the-file-and-run-hermes]
 
 On macOS or Linux:
 
@@ -351,7 +351,7 @@ Review Relay's [1.0 migration guide](https://docs.nvidia.com/nemo/relay/v1.0.0/a
 
 Test the new configuration and plugins before switching traffic. Relay does not support downgrading a 1.0 deployment to 0.11.
 
-### Migrate legacy NousAI exporter settings
+### Migrate legacy NousAI exporter settings [#migrate-legacy-hermes-exporter-settings]
 
 The former NousAI `observability/nemo_relay` plugin and the old `HERMES_NEMO_RELAY_ATOF_*` / `HERMES_NEMO_RELAY_ATIF_*` exporter variables are no longer the configuration path.
 

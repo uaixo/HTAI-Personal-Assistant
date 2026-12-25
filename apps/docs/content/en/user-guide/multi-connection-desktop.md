@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# Connecting Desktop to Many NousAI Instances
+# Connecting Desktop to Many NousAI Instances [#connecting-desktop-to-many-hermes-instances]
 
 Register every NousAI backend you own — the local runtime, remote machines on
 your LAN or VPS, SSH hosts, and NousAI Cloud instances — in one desktop app,

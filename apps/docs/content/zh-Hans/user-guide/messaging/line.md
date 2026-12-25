@@ -53,7 +53,7 @@ devtunnel host hermes-line
 
 ---
 
-## 第三步：配置 NousAI
+## 第三步：配置 NousAI [#第三步配置-hermes]
 
 在 `~/.hermes/.env` 中添加：
 

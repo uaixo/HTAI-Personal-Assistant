@@ -56,7 +56,7 @@ What's NOT migrated:
 - Plugins you haven't installed yet — install them in Codex first.
 - ChatGPT app marketplace entries (`app/list`) — these are already enabled inside codex by virtue of your account auth.
 
-### 3. NousAI tool callback (MCP server, registered in `~/.codex/config.toml`)
+### 3. NousAI tool callback (MCP server, registered in `~/.codex/config.toml`) [#3-hermes-tool-callback-mcp-server-registered-in-codexconfigtoml]
 
 NousAI registers itself as an MCP server so codex can call back for tools codex doesn't ship with. Available via the callback:
 
@@ -422,7 +422,7 @@ What's NOT migrated:
 - ChatGPT app marketplace entries (the per-account `app/list` results — these are already enabled inside codex by virtue of your account auth).
 - Plugin OAuth — you authorize each plugin once in Codex itself; NousAI doesn't touch credentials.
 
-## NousAI tool callback (the new MCP server)
+## NousAI tool callback (the new MCP server) [#hermes-tool-callback-the-new-mcp-server]
 
 Codex's built-in toolset covers shell/file ops/patches but doesn't have web search, vision, image generation, etc. To keep those usable in a codex turn, NousAI registers itself as an MCP server in `~/.codex/config.toml`:
 

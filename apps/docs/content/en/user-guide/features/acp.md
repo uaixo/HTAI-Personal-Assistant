@@ -25,7 +25,7 @@ NousAI. ACP is a good fit when you want NousAI to keep its existing identity,
 provider setup, memory, skills, and tools while another application owns the
 conversation transport.
 
-## What NousAI exposes in ACP mode
+## What NousAI exposes in ACP mode [#what-hermes-exposes-in-acp-mode]
 
 NousAI runs with a curated `hermes-acp` toolset designed for editor workflows. It includes:
 

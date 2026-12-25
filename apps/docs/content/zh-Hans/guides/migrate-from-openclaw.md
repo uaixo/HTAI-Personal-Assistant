@@ -152,7 +152,7 @@ TTS 设置从 OpenClaw 配置的**两个**位置读取，优先级如下：
 | Gateway 认证 token | `gateway.auth.token` | `.env` → `HERMES_GATEWAY_TOKEN` | 需要 `--migrate-secrets`。仅作留存：NousAI 不读取该变量。完整的 gateway 配置段也会归档到 `archive/gateway-config.json` |
 | 工作目录 | `agents.defaults.workspace` | `config.yaml` → `terminal.cwd` | 如果工作区位于 OpenClaw 目录内则跳过。已有的 `terminal.cwd` 会保留，除非传入 `--overwrite` |
 
-### 已归档（无对应 NousAI 等效项）
+### 已归档（无对应 NousAI 等效项） [#已归档无对应-hermes-等效项]
 
 以下内容保存至 `~/.hermes/migration/openclaw/<timestamp>/archive/` 供人工审查：
 

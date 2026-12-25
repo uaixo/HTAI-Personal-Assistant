@@ -3,7 +3,7 @@ title: "Middleware"
 description: "Behavior-changing plugin middleware for LLM and tool calls: contract, execution order, examples"
 ---
 
-# NousAI Middleware
+# NousAI Middleware [#hermes-middleware]
 
 :::caution[Legacy native API]
 `ctx.register_middleware` is deprecated for new Python plugins. Use `@plugin.middleware(...)` with the [middleware targets](./plugins/sdk/middleware.md); start with the [Python SDK guide](./plugins/sdk-guide.md).

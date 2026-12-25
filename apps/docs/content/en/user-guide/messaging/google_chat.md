@@ -144,7 +144,7 @@ self-message filtering.
 
 ---
 
-## Step 9: Configure NousAI
+## Step 9: Configure NousAI [#step-9-configure-hermes]
 
 Add the Google Chat section to `~/.hermes/.env`:
 

@@ -4,7 +4,7 @@ title: "Manage NousAI Cloud with MCP"
 description: "Connect NousAI to the Nous Portal MCP server so your local agent can list, start, stop, and manage your NousAI Cloud instances conversationally"
 ---
 
-# Manage NousAI Cloud with MCP
+# Manage NousAI Cloud with MCP [#manage-hermes-cloud-with-mcp]
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).

@@ -403,7 +403,7 @@ journalctl --user -u hermes-gateway -f
 tail -f ~/.hermes/logs/gateway.log
 ```
 
-### Keep NousAI Updated
+### Keep NousAI Updated [#keep-hermes-updated]
 
 From Telegram, send `/update` to the bot — it will pull the latest version and restart. Or from the server:
 

@@ -4,7 +4,7 @@ title: "Run NousAI Locally with Ollama — Zero API Cost"
 description: "Step-by-step guide to running NousAI entirely on your own machine with Ollama and open-weight models like Gemma 4, no cloud API keys or paid subscriptions needed"
 ---
 
-# Run NousAI Locally with Ollama — Zero API Cost
+# Run NousAI Locally with Ollama — Zero API Cost [#run-hermes-locally-with-ollama--zero-api-cost]
 
 :::tip[Desktop users: there's a one-click path]
 On the NousAI desktop app, **Settings → Providers → Local Models** installs
@@ -99,7 +99,7 @@ curl http://localhost:11434/v1/chat/completions \
 
 You should see a JSON response with the model's reply.
 
-## Step 3: Configure NousAI
+## Step 3: Configure NousAI [#step-3-configure-hermes]
 
 Run the NousAI setup wizard:
 
@@ -122,7 +122,7 @@ model:
   base_url: "http://localhost:11434/v1"
 ```
 
-## Step 4: Start Using NousAI
+## Step 4: Start Using NousAI [#step-4-start-using-hermes]
 
 ```bash
 hermes

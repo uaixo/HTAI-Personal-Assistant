@@ -16,7 +16,7 @@ Quick answers and fixes for the most common questions and issues.
 
 ## Frequently Asked Questions
 
-### What LLM providers work with NousAI?
+### What LLM providers work with NousAI? [#what-llm-providers-work-with-hermes]
 
 NousAI works with any OpenAI-compatible API. Supported providers include:
 
@@ -35,7 +35,7 @@ Set your provider with `hermes model` or by editing `~/.hermes/.env`. See the [E
 ### Does it work on Windows/Android/my platform??
 See **[Platform Support](../getting-started/platform-support.md)** for the full platform availability matrix.
 
-### I run NousAI in WSL2. What's the best way to control my normal Windows Chrome?
+### I run NousAI in WSL2. What's the best way to control my normal Windows Chrome? [#i-run-hermes-in-wsl2-whats-the-best-way-to-control-my-normal-windows-chrome]
 
 Prefer an MCP bridge over `/browser connect`.
 
@@ -218,7 +218,7 @@ curl -fsSL https://hermesagent.com/install.sh | bash
 
 ### Provider & Model Issues
 
-#### The agent says "NousAI policy" or "NousAI guardrails" refused my request
+#### The agent says "NousAI policy" or "NousAI guardrails" refused my request [#the-agent-says-hermes-policy-or-hermes-guardrails-refused-my-request]
 
 A model cannot reliably identify why it refused a request. If the refusal appears only in the assistant's prose, its claim that a hidden NousAI runtime policy caused it may be a hallucinated explanation or a restriction applied by the selected model or provider.
 
@@ -784,7 +784,7 @@ Skills with very long descriptions are truncated to 40 characters in the Telegra
 
 3. **Use a Discord channel.** Discord sessions are keyed by channel, so all users in the same channel share context. Use a dedicated channel for the shared conversation.
 
-### Exporting NousAI to another machine
+### Exporting NousAI to another machine [#exporting-hermes-to-another-machine]
 
 **Scenario:** You've built up skills, cron jobs, and memories on one machine and want to move everything to a new dedicated Linux box.
 

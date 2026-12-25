@@ -3,7 +3,7 @@ title: "Observer Hooks"
 description: "Read-only telemetry contract for plugins: event families, correlation IDs, payload safety"
 ---
 
-# NousAI Observer Hooks
+# NousAI Observer Hooks [#hermes-observer-hooks]
 
 :::caution[Legacy native API]
 `ctx.register_hook` is deprecated for new Python plugins. Use `@plugin.on(...)` with the [hook targets](./plugins/sdk/hooks.md); start with the [Python SDK guide](./plugins/sdk-guide.md).
