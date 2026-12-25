@@ -369,7 +369,7 @@ async def test_photon_voice_backlog_rejects_newest_and_recovers_on_cancel(tmp_pa
     await adapter._on_inbound_line(attachment)
     await adapter._on_inbound_line(attachment)  # replay must not send a second notice
     await adapter._on_inbound_line(line("3", payload, "other"))
-    await adapter._on_inbound_line(line("4", {"type": "text", "text": "NousAI, /stop"}))
+    await adapter._on_inbound_line(line("4", {"type": "text", "text": "Hermes, /stop"}))  # rebrand: keep -- matches PATTERNS
     if limit == "events":
         await adapter._on_inbound_line(line("6", {"type": "poll_option", "title": "yes"}))
         await adapter._on_inbound_line(line("7", {"type": "reaction", "targetDirection": "outbound"}))

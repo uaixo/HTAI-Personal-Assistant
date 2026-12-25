@@ -65,10 +65,12 @@ def test_policy_true_always_gates():
 
 
 def test_normalize_caps_at_two_words_and_dedupes():
-    assert normalize_wake_names(["  NousAI bot ", "hermes agent", "NousAI"]) == [
-        "NousAI",
-        "NousAI",
+    # rebrand: keep-start -- configured names, not text a person reads: the dedupe is case-insensitive
+    assert normalize_wake_names(["  Hermes Agent bot ", "hermes agent", "Hermes"]) == [
+        "Hermes Agent",
+        "Hermes",
     ]
+    # rebrand: keep-end
 
 
 def test_default_wake_names_includes_hermes_and_bot():
