@@ -1,3 +1,5 @@
+import { AGENT_NAME } from './brand'
+
 /**
  * Why a gateway request got no answer, named once for every client (Desktop, web, Ink TUI).
  *
@@ -62,6 +64,16 @@ const TEXT_KINDS: ReadonlyArray<readonly [RegExp, GatewayFailureKind]> = [
   [/^WebSocket closed\b/, 'disconnected']
 ]
 
+// This fork's own client names the gateway by the brand (its string literals are branded), a host gateway
+// running upstream's code relays reasons under upstream's name, and the overlay branded only the rows above
+// whose name follows a space. So every row matches the text under either name.
+const UPSTREAM_NAME = 'Hermes' // rebrand: keep
+const EITHER_NAME = `(?:${UPSTREAM_NAME}|${AGENT_NAME})`
+const NAME_IN_PATTERN = new RegExp(`${UPSTREAM_NAME}|${AGENT_NAME}`, 'g')
+const NAMED_TEXT_KINDS = TEXT_KINDS.map(
+  ([pattern, kind]) => [new RegExp(pattern.source.replace(NAME_IN_PATTERN, EITHER_NAME), pattern.flags), kind] as const
+)
+
 // Electron rewraps an IPC rejection as "Error invoking remote method 'x': Error: <message>".
 const IPC_WRAPPER_RE = /^Error invoking remote method '[^']+': (?:\w*Error: )?/
 
@@ -78,7 +90,7 @@ export function gatewayFailureKind(error: unknown): GatewayFailureKind | null {
     return null
   }
 
-  for (const [pattern, kind] of TEXT_KINDS) {
+  for (const [pattern, kind] of NAMED_TEXT_KINDS) {
     if (pattern.test(text)) {
       return kind
     }
