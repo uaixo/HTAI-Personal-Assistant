@@ -92,8 +92,8 @@ Existing explicit settings are not migrated. To opt into automatic selection,
 run `hermes config set wake_word.provider auto`. Wake detection stays **off**
 until you enable it.
 
-The default phrase label is **"hey hermes"**. For openWakeWord, NousAI includes
-its trained TFLite model.
+The default phrase label is **"hey nousai"**. For openWakeWord, NousAI includes
+its trained TFLite model, which hears "hey hermes".
 The `pyopen-wakeword` package includes the shared feature-extraction models, so
 this engine does not download models when it starts.
 
@@ -256,18 +256,18 @@ agent can set its own phrase — "hey \<agent\>" for every agent you run.
 
 With the sherpa engine, ONE listener can wake ANY agent. Every agent
 whose config has `wake_word.enabled: true` is enrolled automatically; its
-phrase defaults to `hey <profile name>` when unset (`hey hermes` for the
+phrase defaults to `hey <profile name>` when unset (`hey nousai` for the
 default agent). The default agent answers to its phrase even if the wake
 word was only ever turned on with another agent on screen; set
 `wake_word.enabled: false` in the default agent's own config to stop
-"hey hermes" reaching it from other agents' listeners. The
+"hey nousai" reaching it from other agents' listeners. The
 phrases route the same whichever agent is on screen when the listener
 arms, and they match regardless of case, spacing or compatibility forms
-("Hey  NousAI" and fullwidth "Ｈey NousAI" are "hey hermes"). Each agent's
+("Hey  NousAI" and fullwidth "Ｈey NousAI" are "hey nousai"). Each agent's
 phrase and on/off setting are read from its loaded config, so `${VAR}`
 values (from that agent's `.env`) and managed settings apply. If two
 agents claim the same phrase, a phrase an agent set itself beats a default
-one (`hey <name>`, or the default agent's `hey hermes`); between two set
+one (`hey <name>`, or the default agent's `hey nousai`); between two set
 phrases, or two defaults, the first agent in profile order wins, with the
 default agent first. Which agent armed the listener never matters. A phrase
 the keyword model cannot spell (for example one with accented letters or
@@ -281,7 +281,7 @@ the agent that keeps the phrase). Say an agent's phrase
 and the desktop app live-switches to that agent, opens a fresh session
 there, and starts hands-free voice:
 
-- "hey hermes" → default agent
+- "hey nousai" → default agent
 - "hey coder" → the `coder` agent
 - "hey trader" → the `trader` agent
 
