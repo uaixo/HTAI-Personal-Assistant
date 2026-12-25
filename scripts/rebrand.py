@@ -51,9 +51,11 @@ HASH_COMMENT_NAMES = {"Dockerfile", "activate"}
 DOCS_CONTENT_PREFIX = "apps/docs/content/"
 DOCS_PAGE_EXTENSIONS = {".md", ".mdx"}
 # apps/docs/scripts/generate-skill-docs.py writes these from SKILL.md files that are already branded, so
-# it cannot know upstream's heading text; they keep plain line branding to stay byte-equal to its output.
+# it cannot know upstream's heading text, and generate-sdk-docs.py brands the reference it renders from
+# docstrings; both keep plain line branding to stay byte-equal to the generator's output.
 GENERATED_DOCS_PREFIXES = ("apps/docs/content/en/user-guide/skills/", "apps/docs/content/en/reference/skills-catalog.md",
-                           "apps/docs/content/en/reference/optional-skills-catalog.md")
+                           "apps/docs/content/en/reference/optional-skills-catalog.md",
+                           "apps/docs/content/en/developer-guide/plugins/sdk/")
 
 # Never rewritten: third-party and personal content, lockfiles, the catalogs (branded at load),
 # the OAuth client registration upstream publishes under its own client_id URL, and the brand

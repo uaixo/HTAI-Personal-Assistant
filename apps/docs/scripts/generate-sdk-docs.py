@@ -10,6 +10,11 @@ import griffe
 
 DOCS = Path(__file__).resolve().parents[1]
 ROOT = DOCS.parents[1]
+# The fork's brand overlay (stdlib only): docstrings keep upstream's name, and the
+# pages a person reads carry the brand, as scripts/rebrand.py gives every other page.
+sys.path.insert(0, str(ROOT))
+from hermes_brand import brand_text
+
 OUTPUT = DOCS / "content/en/developer-guide/plugins/sdk"
 TITLE = "Python plugin SDK reference"
 PAGES = {
@@ -338,7 +343,7 @@ def main() -> int:
             errors.append(f"Obsolete SDK file: {page}. Review and remove it.")
     for filename, text in files.items():
         path = OUTPUT / filename
-        expected = text.encode("utf-8")
+        expected = brand_text(text).encode("utf-8")
         if path.is_file() and path.read_bytes() == expected:
             continue
         if args.check:
