@@ -14,6 +14,7 @@ import time
 import unicodedata
 from approval import context as _ctx
 from approval.detection.patterns import _scan_shell
+from hermes_brand import AGENT_NAME
 
 logger = logging.getLogger("approval.gate")
 
@@ -298,9 +299,10 @@ _TIME = (rf"(?:{_CADENCE}|{_AT}|(?:(?:at|on|by|around|before|after|until|from|fo
          r"|(?:morgen|demain|mañana|manana|завтра)(?!\w)"
          rf"|{_CJK_TIME})")
 # Before the command: courtesy, a time ("tomorrow at 9,"), and a question or wish put to Hermes itself. "You"
-# alone is no such frame: "you remind me every day" describes, "can you remind me" asks.
+# alone is no such frame: "you remind me every day" describes, "can you remind me" asks. The agent is
+# addressed by this fork's brand name as well as upstream's.
 _LEAD = re.compile(
-    rf"(?:(?:please|pls|plz|hey|hi|hello|hermes|ok|okay|so|and|also|then|oh|por\s+favor|bitte|s'il\s+te\s+pla[iî]t"
+    rf"(?:(?:please|pls|plz|hey|hi|hello|hermes|{re.escape(AGENT_NAME)}|ok|okay|so|and|also|then|oh|por\s+favor|bitte|s'il\s+te\s+pla[iî]t"
     rf"|(?P<time>{_TIME})|today|(?P<frame>(?:can|could|will|would)\s+(?:you|u)"
     r"|(?:i\s+(?:want|need|would\s+like)|i'd\s+like)\s+you\s+to))(?!\w)[\s,:]*)*+", re.IGNORECASE)
 _EVENT = r"(?:before|after|once|until|whenever|as\s+soon\s+as)(?!\w)"
