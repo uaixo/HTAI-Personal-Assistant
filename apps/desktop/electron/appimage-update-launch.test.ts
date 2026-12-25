@@ -150,7 +150,7 @@ describe.skipIf(process.platform !== 'linux')('the first launch after an in-app 
     const result = await launch()
 
     expect(result.linuxGuardResult).toEqual({ action: 'continue', reason: 'upgraded' })
-    expect(shown.map(box => box.message)).toEqual(['Preparing NousAI Agent 0.25.0…'])
+    expect(shown.map(box => box.message)).toEqual(['Preparing NousAI 0.25.0…'])
     expect(shown[0].signal?.aborted).toBe(true)
     expect(fs.readlinkSync(cliLink)).toMatch(new RegExp(`^${store}/0\\.25\\.0-`))
     await vi.waitFor(() => expect(fs.existsSync(oldBuild)).toBe(false))

@@ -203,7 +203,8 @@ test.skipIf(process.platform !== 'linux')(
         const apps = path.join(dir, `${updatedName}-${outcome}`)
         const report = path.join(dir, `${updatedName}-${outcome}.report`)
         const image = path.join(apps, updatedName)
-        const backup = path.join(apps, '.Hermes.AppImage.hermes-rollback-12345678-1234-1234-1234-123456789abc')
+        // The updater names a backup after the image it replaces (`.<image>.hermes-rollback-<uuid>`).
+        const backup = path.join(apps, '.NousAI.AppImage.hermes-rollback-12345678-1234-1234-1234-123456789abc')
 
         fs.mkdirSync(apps)
         fs.writeFileSync(backup, '#!/bin/sh\n# old\n', { mode: 0o755 })
