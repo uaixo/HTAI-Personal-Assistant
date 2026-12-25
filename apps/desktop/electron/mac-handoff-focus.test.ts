@@ -147,6 +147,7 @@ describe('macOS DMG upgrade prompt stays in front of the running older app', () 
       appName: 'NousAI',
       isPackaged: true,
       installStamp: stamp,
+      hermesHome: USER_DATA,
       resourcesPath: '/Volumes/NousAI/NousAI.app/Contents/Resources',
       log: () => undefined
     })

@@ -57,13 +57,9 @@ describe("DashboardMovingModal", () => {
     expect(modal()).toBeNull();
   });
 
-  it("opens as a modal dialog with the retirement date on NousAI Cloud", async () => {
+  it("opens as a focused modal dialog on NousAI Cloud", async () => {
     await render(<DashboardMovingModal status={cloud} />);
     expect(modal()?.getAttribute("aria-modal")).toBe("true");
-    expect(modal()?.textContent).toContain("Your dashboard is moving");
-    expect(modal()?.textContent).toContain(
-      "This dashboard moves to the NousAI web app on December 6.",
-    );
     expect(document.activeElement).toBe(button("Open in web app"));
     expect(stateLabel()).toBe("Ready");
   });

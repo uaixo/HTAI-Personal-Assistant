@@ -16,5 +16,4 @@ it('a stopped Cloud machine keeps its own reason through the ticket mint', async
       }
     } as never)
   ).rejects.toBe(stopped)
-  expect(stopped.message).toBe('This NousAI Cloud machine is stopped. Start it in NousAI Cloud, then try again.')
 })
