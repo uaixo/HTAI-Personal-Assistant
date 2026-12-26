@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prints the commit a pull request's diff-scoped ratchets (oxlint warnings, code health,
-# ruff/ty) compare HEAD with. Run from a pull request's merge checkout.
+# ruff/ty) and supply-chain scans compare HEAD with. Run from a pull request's merge checkout.
 #
 # Normally that is HEAD^1: the base branch tip merged into HEAD. This fork syncs
 # NousResearch/hermes-agent into its branches by pull request, and for such a PR HEAD^1..HEAD

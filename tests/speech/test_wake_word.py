@@ -21,13 +21,13 @@ import importlib
 
 pm_ensure = importlib.import_module("pm.install")
 import speech.wake_word.listener as ww
+from tests.waiting import wait_until
 
 
 # ── Config helpers ───────────────────────────────────────────────────────
 
 
 def test_config_defaults_and_clamping():
-    assert ww._provider({}) == ww._provider(ww.load_wake_word_config())
     assert ww._provider({"provider": "Porcupine"}) == "porcupine"
     assert ww._input_device({}) is None
     assert ww._input_device({"input_device": 7}) == 7
@@ -39,8 +39,9 @@ def test_config_defaults_and_clamping():
     # Invalid input falls back to the configured default, not a hardcoded 0.5.
     assert ww._sensitivity({"sensitivity": "nope"}) == ww._DEFAULTS["sensitivity"]
     assert ww._sensitivity({}) == ww._DEFAULTS["sensitivity"]
-    assert ww.wake_phrase({"phrase": "hey hermes"}) == "hey hermes"
-    assert ww.wake_phrase({}) == "hey hermes"
+    # A fixed-model engine shows the configured label; the default label is this fork's phrase.
+    assert ww.wake_phrase({"provider": "openwakeword", "phrase": "hey hermes"}) == "hey hermes"
+    assert ww.wake_phrase({"provider": "openwakeword"}) == "hey nousai"
 
 
 def test_wake_surface_enabled_gate():
@@ -65,13 +66,15 @@ def test_looks_like_path():
     assert not _looks_like_path("hey_jarvis")
 
 
+# sherpa leads "auto" on every platform: only it hears the default "hey nousai" (the bundled
+# openWakeWord model detects "hey hermes").
 @pytest.mark.parametrize("system,machine,expected", [
     ("win32", "ARM64", "sherpa"),
-    ("win32", "AMD64", "openwakeword"),
+    ("win32", "AMD64", "sherpa"),
     ("darwin", "x86_64", "sherpa"),
-    ("darwin", "arm64", "openwakeword"),
-    ("linux", "x86_64", "openwakeword"),
-    ("linux", "aarch64", "openwakeword"),
+    ("darwin", "arm64", "sherpa"),
+    ("linux", "x86_64", "sherpa"),
+    ("linux", "aarch64", "sherpa"),
 ])
 @pytest.mark.parametrize("saved", [None, "wake_word: {}\n", "wake_word:\n  provider: auto\n"])
 def test_loaded_wake_defaults_resolve_supported_provider(tmp_path, monkeypatch, system, machine, expected, saved):
@@ -94,6 +97,11 @@ def test_loaded_wake_defaults_resolve_supported_provider(tmp_path, monkeypatch, 
     assert cfg["provider"] == "auto"
     if saved is not None:
         assert path.read_text(encoding="utf-8") == saved
+
+
+def test_auto_falls_back_to_openwakeword_where_sherpa_cannot_install():
+    assert ww._provider({}, supported=lambda extra: extra != "wake-sherpa") == "openwakeword"
+    assert ww._provider({}, supported=lambda extra: extra == "wake-porcupine") == "porcupine"
 
 
 def test_load_wake_word_config_guards_non_dict(monkeypatch):
@@ -375,6 +383,23 @@ def test_requirements_deps_present_but_no_audio_hint(monkeypatch):
     r = ww.check_wake_word_requirements({"provider": "openwakeword", "capture": "local"})
     assert r["available"] is False
     assert "audio device" in r["hint"] or "microphone" in r["hint"].lower()
+
+
+def test_portaudio_init_failure_counts_as_no_local_audio(monkeypatch, portaudio_init_fails):
+    """A PortAudioError from ``import sounddevice`` (headless backend, no PulseAudio server)
+    means "no local audio", so client capture can still arm (#165181)."""
+    _voice_loop_ready(monkeypatch)
+    monkeypatch.setattr(pm, "available", lambda f: True)
+    monkeypatch.setattr(pm_ensure, "lazy_installs_allowed", lambda: True)
+
+    assert ww._audio_available() is False
+    with pytest.raises(OSError, match="PortAudio could not be initialized"):
+        ww._import_audio()
+
+    client = ww.check_wake_word_requirements({"provider": "openwakeword", "capture": "client"})
+    assert client["available"] is True
+    local = ww.check_wake_word_requirements({"provider": "openwakeword", "capture": "local"})
+    assert local["available"] is False
 
 
 # ── openWakeWord engine (pyopen-wakeword; bundled model, no runtime fetch) ──
@@ -912,19 +937,6 @@ def test_resolve_capture_mode_auto_and_prefer_client(monkeypatch):
     assert ww.resolve_capture_mode({"capture": "client"}, prefer_client=True) == "client"
 
 
-def test_requirements_client_capture_without_local_mic(monkeypatch):
-    monkeypatch.setattr(ww, "_audio_available", lambda: False)
-    monkeypatch.setattr(ww, "_local_input_device_ready", lambda: False)
-    monkeypatch.setattr(ww, "_stt_ready", lambda: True)
-    monkeypatch.setattr(ww, "_tts_ready", lambda: True)
-    monkeypatch.setattr(pm, "available", lambda f: True)
-    monkeypatch.setattr(pm_ensure, "lazy_installs_allowed", lambda: False)
-
-    reqs = ww.check_wake_word_requirements({"capture": "client", "provider": "openwakeword"})
-    assert reqs["available"] is True
-    assert reqs["capture"] == "client"
-
-
 def test_client_capture_feed_fires(monkeypatch, tmp_path):
     np = pytest.importorskip("numpy")
 
@@ -960,3 +972,45 @@ def test_feed_audio_rejects_wrong_owner(monkeypatch, tmp_path):
     ww.start_listening(lambda: None, owner=owner, config={}, external_audio=True)
     assert ww.feed_audio(owner=object(), pcm_int16=b"\x00\x00") is False
     assert ww.stop_listening(owner=owner) is True
+
+
+class _BrokenEngine(_FakeEngine):
+    def process(self, frame):
+        raise RuntimeError("TfLiteTensorCopyToBuffer failed")
+
+
+def test_a_failing_engine_warns_once_and_is_reported_while_listening(monkeypatch, tmp_path, caplog):
+    """Regression (#127034): engine exceptions were logged at DEBUG, so an engine failing on every
+    frame looked like a silent room while status said LISTENING."""
+    monkeypatch.setattr(ww, "_build_engine", lambda cfg: _BrokenEngine(fire=False))
+    monkeypatch.setattr(ww, "_lock_path", lambda: tmp_path / "wake.lock")
+    owner = object()
+    caplog.set_level("WARNING", logger=ww.logger.name)
+    ww.start_listening(lambda: None, owner=owner, config={}, external_audio=True)
+    try:
+        detector = ww._current_detector()
+        for _ in range(20):
+            detector._audio_q.put(_Frame([16, 16, 16, 16]))
+        # Every fed frame scored (and failed): the queue drains, and the error stays put.
+        wait_until(lambda: detector._audio_q.empty() and ww.engine_error(), timeout=5,
+                   what="the engine scoring the fed frames")
+        assert ww.engine_error() == "RuntimeError: TfLiteTensorCopyToBuffer failed"
+        warned = [r for r in caplog.records if "engine error" in r.getMessage()]
+        assert len(warned) == 1 and warned[0].levelname == "WARNING"
+    finally:
+        ww.stop_listening(owner=owner)
+    assert ww.engine_error() == ""
+
+
+def test_client_capture_quiet_room_is_not_a_silent_mic():
+    """Client capture sends nothing in a quiet room (and its own watchdog judges a dead mic), so
+    missing or near-zero client frames must not flag audio_silent: `/wake status` printed
+    "Audio: silent" and a mic-permission hint for a healthy quiet room."""
+    det = ww.WakeWordDetector(_FakeEngine(fire=False), lambda: None, external_audio=True)
+    for frame in (None, None, _Frame([0, 0, 0, 0]), None):
+        det._note_silence(frame, 1)  # each one alone would trip a local mic's alert
+    assert det.audio_silent is False
+
+    local = ww.WakeWordDetector(_FakeEngine(fire=False), lambda: None)
+    local._note_silence(_Frame([0, 0, 0, 0]), 1)
+    assert local.audio_silent is True  # a local mic still gets the backend's dead-mic check

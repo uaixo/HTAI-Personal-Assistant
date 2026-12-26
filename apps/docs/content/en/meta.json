@@ -1,0 +1,16 @@
+{
+  "title": "NousAI",
+  "pages": [
+    "user-stories",
+    "external:[Browse the Marketplace](https://hermesagent.com/marketplace)",
+    "getting-started",
+    "user-guide",
+    "user-guide/features",
+    "user-guide/messaging",
+    "integrations",
+    "guides",
+    "developer-guide",
+    "reference",
+    "external:[Compare NousAI](https://hermesagent.com/compare)"
+  ]
+}

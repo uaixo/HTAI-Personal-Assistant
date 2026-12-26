@@ -1,4 +1,4 @@
-"""Session housekeeping / stall / catalog-refresh watcher loops, bound onto ``GatewayRunner`` via the MRO.
+"""Session housekeeping and stall watcher loops, bound onto ``GatewayRunner`` via the MRO.
 
 ``gateway.run`` internals are imported lazily inside method bodies (import cycle), so
 ``patch("gateway.run.X")`` keeps intercepting them at call time.
@@ -50,7 +50,7 @@ def drain_pending_cache_releases(runner) -> None:
 
 
 class GatewaySessionWatchersMixin(GatewayAutoResumeMixin):
-    """Session housekeeping / stall / catalog-refresh watcher loops for GatewayRunner (and, through
+    """Session housekeeping and stall watcher loops for GatewayRunner (and, through
     ``GatewayAutoResumeMixin``, the ``delegation.auto_resume`` scheduler)."""
 
     async def _session_housekeeping_watcher(self, interval: int = 300):
@@ -207,7 +207,7 @@ class GatewaySessionWatchersMixin(GatewayAutoResumeMixin):
         ``offload`` claim (the cache is over, nothing compacted it) instead runs the cold prune on the
         stored transcript through the live agent, which commits it to the session store."""
         from agent.prompt_cache_lifecycle import TRIGGER
-        from agent.conversation_compression_manual import MIN_MESSAGES, CompressRequest
+        from agent.compaction.conversation_compression_manual import MIN_MESSAGES, CompressRequest
         if self._is_session_running(key):
             return
         history = await self.async_session_store.load_transcript(entry.session_id)
@@ -230,7 +230,7 @@ class GatewaySessionWatchersMixin(GatewayAutoResumeMixin):
         """``compression.idle_compact_after_seconds`` in the background: the turn-start idle gates on the
         stored transcript, then the cache-edge pipeline with the ``idle`` trigger. Silent on the chat; the
         outcome (a refusal or failure included) goes to the log."""
-        from agent.conversation_compression_manual import CompressRequest
+        from agent.compaction.conversation_compression_manual import CompressRequest
         if not await asyncio.to_thread(idle_admitted, live_agent, history):
             logger.debug("Background idle compaction skipped (idle gates refuse): session=%s", key)
             return
@@ -455,24 +455,6 @@ class GatewaySessionWatchersMixin(GatewayAutoResumeMixin):
             return False
         notified_map[session_key] = True
         return True
-
-    async def _model_catalog_refresh_watcher(self) -> None:
-        """Refresh the /model picker's remote catalogs every TTL window. The picker itself only
-        refreshes on a cold/stale open, so if nobody opens ``/model`` the cache never updates."""
-        from hermes_cli.model_catalog import refresh_catalogs, refresh_interval_seconds
-        await asyncio.sleep(30)  # let startup settle
-        while self._running:
-            try:
-                await asyncio.to_thread(refresh_catalogs)
-            except Exception as exc:
-                logger.debug("Model catalog refresh failed: %s", exc)
-            try:
-                interval = refresh_interval_seconds()
-            except Exception:
-                interval = 1200.0
-            deadline = time.monotonic() + interval
-            while self._running and time.monotonic() < deadline:
-                await asyncio.sleep(min(30.0, max(0.0, deadline - time.monotonic())))
 
     async def _session_stall_watcher(self, interval: float = 30.0):
         """Pending-inbound + stale-activity stall watchdog. Progress comes only from

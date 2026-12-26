@@ -2,10 +2,10 @@
   "cli-code.claude": {
     "prompt_tokens": {
       "context": 134,
-      "stable": 1833,
-      "volatile": 1266
+      "stable": 2460,
+      "volatile": 1245
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -13,6 +13,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -33,10 +34,10 @@
   "cli.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1222,
-      "volatile": 1266
+      "stable": 1849,
+      "volatile": 1245
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -44,6 +45,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -64,10 +66,10 @@
   "cli.gemini": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1643,
-      "volatile": 1265
+      "stable": 2064,
+      "volatile": 1243
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -75,6 +77,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -95,10 +98,10 @@
   "cli.gpt": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 2417,
-      "volatile": 1263
+      "stable": 1849,
+      "volatile": 1241
     },
-    "tool_tokens": 9524,
+    "tool_tokens": 10565,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -106,6 +109,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -126,10 +130,10 @@
   "cli.hermes": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1222,
-      "volatile": 1266
+      "stable": 1446,
+      "volatile": 1245
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -137,6 +141,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -158,9 +163,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1015,
-      "volatile": 1267
+      "volatile": 1245
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -168,6 +173,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -188,10 +194,10 @@
   "desktop.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1549,
-      "volatile": 1267
+      "stable": 2156,
+      "volatile": 1246
     },
-    "tool_tokens": 10100,
+    "tool_tokens": 11140,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -199,6 +205,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "react_to_message",
@@ -220,10 +227,10 @@
   "discord.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1241,
-      "volatile": 1267
+      "stable": 1868,
+      "volatile": 1246
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -231,6 +238,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
@@ -251,10 +259,10 @@
   "telegram.claude": {
     "prompt_tokens": {
       "context": 0,
-      "stable": 1327,
-      "volatile": 1268
+      "stable": 1955,
+      "volatile": 1246
     },
-    "tool_tokens": 9444,
+    "tool_tokens": 10485,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -262,6 +270,7 @@
       "clarify",
       "delegate_task",
       "execute_code",
+      "manage_connections",
       "memory",
       "patch",
       "read_file",
