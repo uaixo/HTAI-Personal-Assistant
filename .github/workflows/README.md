@@ -289,10 +289,12 @@ of every suite that reads it.
 | ↳ CI timing report and execution budget check (advisory steps of the gate job) | | `always()`. Saves a baseline on `main`; makes a diff report on PRs and checks per-lane execution budgets (`scripts/ci/ci_budgets.json`) | never |
 
 The diff-scoped PR ratchets (the code health ratchet, the ruff + ty diff gate and the JS oxlint
-warning ratchet) compare HEAD with `.github/scripts/ratchet-base.sh`'s answer, not always `HEAD^1`.
+warning ratchet) and the supply-chain scans in `repo-guards.yml` (critical patterns, unbounded
+PyPI deps) compare HEAD with `.github/scripts/ratchet-base.sh`'s answer, not always `HEAD^1`.
 In this fork, a PR that brings in `NousResearch/hermes-agent` commits the base branch lacks (an
 upstream sync) compares with its merge-base with upstream main, so only the fork's changes are
-judged, not upstream's own code. Every other PR compares with `HEAD^1`.
+judged, not upstream's own code. Every other PR compares with `HEAD^1` (the supply-chain scans
+with the event base, which their own checks verify).
 
 Steps inside one job keep what told the old jobs apart: the lane gate is the step's
 `if:`, each guard runs whether or not an earlier one failed (`!cancelled()`), any red

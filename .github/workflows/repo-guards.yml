@@ -299,6 +299,22 @@ jobs:
 
       # ── Pull requests, scan / deps lanes: supply-chain audit ──────────────────────────────
 
+      # This fork syncs NousResearch/hermes-agent by pull request. For such a PR the event base
+      # (the base branch tip) makes the diff all of upstream's history since the last sync, which
+      # upstream's own guard already scanned, and a line upstream moved to a file of another name
+      # reads as new. .github/scripts/ratchet-base.sh answers HEAD's merge-base with upstream main
+      # for an upstream sync, so both scans judge only the fork's changes on top of upstream, its
+      # own commits included. Any other PR keeps the event base (and the scanner's base checks).
+      - name: Choose the supply-chain scan base
+        id: scan-base
+        if: ${{ !cancelled() && inputs.event_name == 'pull_request' && (inputs.scan || inputs.deps) }}
+        env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base=$(bash .github/scripts/ratchet-base.sh)
+          if [ "$base" = "$(git rev-parse HEAD^1)" ]; then base=$EVENT_BASE; fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+
       # Narrow, high-signal scanner: only critical indicators of supply chain attacks (the
       # litellm-style payloads). Low-signal heuristics were removed on purpose because they fired
       # on nearly every PR and trained reviewers to ignore the scanner; keep it ruthlessly narrow
@@ -311,7 +327,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_REF: ${{ github.base_ref }}
-          _HERMES_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          _HERMES_PR_BASE_SHA: ${{ steps.scan-base.outputs.base || github.event.pull_request.base.sha }}
           _HERMES_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/ci/scan_supply_chain.py patterns
 
@@ -333,7 +349,7 @@ jobs:
         if: ${{ !cancelled() && inputs.event_name == 'pull_request' && inputs.deps }}
         env:
           BASE_REF: ${{ github.base_ref }}
-          _HERMES_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          _HERMES_PR_BASE_SHA: ${{ steps.scan-base.outputs.base || github.event.pull_request.base.sha }}
           _HERMES_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/ci/scan_supply_chain.py dependency-bounds
 
