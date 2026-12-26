@@ -1,4 +1,4 @@
-import { AGENT_NAME } from './brand'
+import { AGENT_NAME } from './brand.js'
 
 /**
  * Why a gateway request got no answer, named once for every client (Desktop, web, Ink TUI).
