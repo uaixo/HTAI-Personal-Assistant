@@ -275,6 +275,31 @@ def test_cancel_leaves_a_gateway_that_went_back_to_its_own_planned_restart(tmp_p
     assert not record.exists()
 
 
+# A copy of ``sleep`` renamed after a package member must still sleep. A plain build ignores its name;
+# a multi-call coreutils (this fork's Ubuntu 26.04 runners) picks the utility by file name and may
+# install each program as a ``#!`` stub. So the copy is of the binary itself, told the utility as an
+# argument when its name alone does not run it.
+_SLEEP_SPELLINGS = ((), ("sleep",), ("--coreutils-prog=sleep",))
+
+
+def _sleep_binary() -> Path:
+    """The executable behind ``sleep``: links resolved, and a ``#!`` stub's interpreter in its place."""
+    path = Path(shutil.which("sleep") or "/bin/sleep").resolve()
+    with path.open("rb") as fh:
+        first = fh.readline(4096)
+    return Path(first[2:].split()[0].decode()) if first.startswith(b"#!") else path
+
+
+def _sleep_spelling(exe: Path) -> tuple[str, ...]:
+    """The arguments before the seconds that make ``exe`` (a renamed copy) run ``sleep``."""
+    for spelling in _SLEEP_SPELLINGS:
+        probe = subprocess.run([str(exe), *spelling, "0"], stdin=subprocess.DEVNULL, capture_output=True,
+                               timeout=30, check=False)
+        if probe.returncode == 0 and not probe.stdout and not probe.stderr:
+            return spelling
+    raise AssertionError(f"{exe} sleeps under none of {_SLEEP_SPELLINGS}")
+
+
 @pytest.fixture
 def start(tmp_path, monkeypatch):
     """Start a real process whose executable lies in this package's folder (a copy of ``sleep``)."""
@@ -287,11 +312,9 @@ def start(tmp_path, monkeypatch):
 
     def _start(exe: str, seconds: float) -> subprocess.Popen:
         if not (folder / exe).exists():
-            shutil.copy(shutil.which("sleep") or "/bin/sleep", folder / exe)
-        # argv[0] stays "sleep": a multi-call coreutils (uutils, the default on Ubuntu 26.04) picks the
-        # utility by it and refuses any other name. What is under test reads the executable path.
-        procs.append(subprocess.Popen(["sleep", str(seconds)], executable=str(folder / exe),
-                                      stdin=subprocess.DEVNULL))
+            shutil.copy(_sleep_binary(), folder / exe)
+        spelling = _sleep_spelling(folder / exe)
+        procs.append(subprocess.Popen([str(folder / exe), *spelling, str(seconds)], stdin=subprocess.DEVNULL))
         return procs[-1]
 
     yield _start
