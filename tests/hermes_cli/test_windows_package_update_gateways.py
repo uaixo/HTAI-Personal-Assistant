@@ -275,46 +275,60 @@ def test_cancel_leaves_a_gateway_that_went_back_to_its_own_planned_restart(tmp_p
     assert not record.exists()
 
 
-# A copy of ``sleep`` renamed after a package member must still sleep. A plain build ignores its name;
-# a multi-call coreutils (this fork's Ubuntu 26.04 runners) picks the utility by file name and may
-# install each program as a ``#!`` stub. So the copy is of the binary itself, told the utility as an
-# argument when its name alone does not run it.
-_SLEEP_SPELLINGS = ((), ("sleep",), ("--coreutils-prog=sleep",))
+# The fixture's processes are copies of a native program renamed after package members, so the process
+# executable lies in the package folder as the code under test reads it. ``sleep`` serves where it is a
+# plain program. A multi-call coreutils (this fork's Ubuntu 26.04 runners) installs it as a wrapper that
+# picks the utility by file name, so a renamed copy of it cannot sleep; perl or the system python can,
+# under any name. Each candidate is copied and checked with a zero-second run.
+_SLEEPERS = (
+    ("sleep", ()),
+    ("perl", ("-e", "select(undef, undef, undef, $ARGV[0])")),
+    ("/usr/bin/python3", ("-c", "import sys, time; time.sleep(float(sys.argv[1]))")),
+)
 
 
-def _sleep_binary() -> Path:
-    """The executable behind ``sleep``: links resolved, and a ``#!`` stub's interpreter in its place."""
-    path = Path(shutil.which("sleep") or "/bin/sleep").resolve()
+def _native(program: str) -> Path | None:
+    """``program``'s executable with links resolved, if native: a ``#!`` script runs as its interpreter."""
+    found = shutil.which(program)
+    if found is None:
+        return None
+    path = Path(found).resolve()
     with path.open("rb") as fh:
-        first = fh.readline(4096)
-    return Path(first[2:].split()[0].decode()) if first.startswith(b"#!") else path
+        return None if fh.read(2) == b"#!" else path
 
 
-def _sleep_spelling(exe: Path) -> tuple[str, ...]:
-    """The arguments before the seconds that make ``exe`` (a renamed copy) run ``sleep``."""
-    for spelling in _SLEEP_SPELLINGS:
-        probe = subprocess.run([str(exe), *spelling, "0"], stdin=subprocess.DEVNULL, capture_output=True,
+def _copy_sleeper(target: Path) -> tuple[str, ...]:
+    """Copy to ``target`` a native program that sleeps under that name; the arguments before the seconds."""
+    tried = []
+    for program, args in _SLEEPERS:
+        binary = _native(program)
+        if binary is None:
+            tried.append(f"{program}: no native executable")
+            continue
+        shutil.copy(binary, target)
+        probe = subprocess.run([str(target), *args, "0"], stdin=subprocess.DEVNULL, capture_output=True,
                                timeout=30, check=False)
         if probe.returncode == 0 and not probe.stdout and not probe.stderr:
-            return spelling
-    raise AssertionError(f"{exe} sleeps under none of {_SLEEP_SPELLINGS}")
+            return args
+        tried.append(f"{binary}: exit {probe.returncode} {probe.stderr[-200:]!r}")
+    raise AssertionError(f"no native program sleeps as {target.name}: {'; '.join(tried)}")
 
 
 @pytest.fixture
 def start(tmp_path, monkeypatch):
-    """Start a real process whose executable lies in this package's folder (a copy of ``sleep``)."""
+    """Start a real process whose executable lies in this package's folder (a copy of a native sleeper)."""
     folder = tmp_path / "pf" / "WindowsApps" / OLD
     folder.mkdir(parents=True)
     monkeypatch.setenv("ProgramFiles", str(tmp_path / "pf"))
     monkeypatch.setenv("HERMES_HOME", str(tmp_path / "home"))
     monkeypatch.setattr("sys.executable", str(folder / "python"))
     procs = []
+    sleep_args: dict[str, tuple[str, ...]] = {}
 
     def _start(exe: str, seconds: float) -> subprocess.Popen:
-        if not (folder / exe).exists():
-            shutil.copy(_sleep_binary(), folder / exe)
-        spelling = _sleep_spelling(folder / exe)
-        procs.append(subprocess.Popen([str(folder / exe), *spelling, str(seconds)], stdin=subprocess.DEVNULL))
+        if exe not in sleep_args:
+            sleep_args[exe] = _copy_sleeper(folder / exe)
+        procs.append(subprocess.Popen([str(folder / exe), *sleep_args[exe], str(seconds)], stdin=subprocess.DEVNULL))
         return procs[-1]
 
     yield _start
