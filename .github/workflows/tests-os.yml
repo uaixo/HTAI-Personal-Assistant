@@ -337,9 +337,11 @@ jobs:
           # Per row: see the matrix comments. On the standard 4-vCPU Windows runner
           # this fork uses, sixteen workers starve whole files past the 300 s budget,
           # so the Windows row runs two at a time with the per-file budget the Windows
-          # E2E lane already uses for the same process-tree model.
+          # E2E lane already uses for the same process-tree model. The 3-vCPU macOS
+          # row gets 1.5x the flat 300 s, as catalog-tests.yml does on standard runners:
+          # test_plugin_identity_property.py alone runs ~300 s there (killed at 302 s once).
           HERMES_TEST_WORKERS: ${{ matrix.workers }}
-          HERMES_TEST_FILE_TIMEOUT: ${{ matrix.marker == 'windows' && '900' || '300' }}
+          HERMES_TEST_FILE_TIMEOUT: ${{ matrix.marker == 'windows' && '900' || '450' }}
           # Belt-and-suspenders with tests/conftest.py's env blanking: no
           # test may reach a real provider API.
           OPENROUTER_API_KEY: ''
