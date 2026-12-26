@@ -27,6 +27,7 @@ import pytest
 
 import hermes_cli.gateway as gw
 import hermes_cli.profiles
+import hermes_cli.update_cmd_fleet as fleet
 from hermes_cli.gateway import (
     _locate_launchd_gateway_service,
     _probe_launchd_domain_for_label,
@@ -266,6 +267,9 @@ def _fleet(monkeypatch, tmp_path, *, current, labels, located,
 
     monkeypatch.setattr(gw, "get_launchd_label", lambda: current)
     monkeypatch.setattr(gw, "get_launchd_plist_path", lambda: plist)
+    # The fake PIDs name no gateway. A real process holding one on this host (a GUI session's, on
+    # GitHub's macOS runners) would read as a gateway still doing live work and be left running.
+    monkeypatch.setattr(fleet, "_signalled_identity", lambda pid: None)
     monkeypatch.setattr(gw, "launchd_gateway_labels_for_install", lambda: list(labels))
     monkeypatch.setattr(
         gw, "legacy_launchd_labels_for_install", lambda exclude=(): list(legacy_labels)
